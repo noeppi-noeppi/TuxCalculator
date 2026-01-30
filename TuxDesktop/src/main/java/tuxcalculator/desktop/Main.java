@@ -59,7 +59,7 @@ public class Main {
             String shortFmt = set.valueOf(specFmt);
             if (shortFmt.contains("/")) shortFmt = shortFmt.substring(shortFmt.lastIndexOf('/') + 1);
             if (shortFmt.contains("\\")) shortFmt = shortFmt.substring(shortFmt.lastIndexOf('\\') + 1);
-            title = "This is TuxCalculator, Version " + TuxCalculatorAPI.VERSION + " (fmt=" + shortFmt + ")";
+            title = "This is TuxCalculator, Version " + TuxCalculatorAPI.VERSION + " (&" + shortFmt + ")";
             windowTitle = "TuxCalculator " + TuxCalculatorAPI.VERSION;
         } else {
             title = "This is TuxCalculator, Version " + TuxCalculatorAPI.VERSION;

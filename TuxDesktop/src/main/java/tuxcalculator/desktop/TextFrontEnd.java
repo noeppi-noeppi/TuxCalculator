@@ -25,7 +25,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -162,7 +161,7 @@ public final class TextFrontEnd extends DesktopFrontend {
 
         @Override
         protected void internalAdd(Instant time, String line, boolean checkDuplicates) {
-            if (this.history != null && this.first() == 0) this.history.add(line);
+            if (this.history != null) this.history.add(line);
             super.internalAdd(time, line, checkDuplicates);
         }
     }
