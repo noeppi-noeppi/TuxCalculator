@@ -52,6 +52,7 @@ public class GtkFrontend extends GraphicalFrontend {
     
         dialog.showAll();
         dialog.run();
+        dialog.hide();
     }
 
     @Override
