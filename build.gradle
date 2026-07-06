@@ -2,7 +2,7 @@ allprojects {
     group 'io.github.noeppi_noeppi.tools'
 
     afterEvaluate {
-        if (project.plugins.hasPlugin('java-library') && !project.plugins.hasPlugin('com.android.application')) {
+        if (project.plugins.hasPlugin('java-library')) {
             java.toolchain.languageVersion = JavaLanguageVersion.of(21)
         }
     }
