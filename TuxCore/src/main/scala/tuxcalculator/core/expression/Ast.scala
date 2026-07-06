@@ -17,7 +17,7 @@ object Ast {
   }
   
   case class DefCommand(target: DefTarget, priority: Option[Expression], sig: Signature) extends Command {
-    def string(calc: Calculator): String = "def" + (if (priority.isDefined) calc.format(FmtCode.Open) + priority.get.string(calc) + calc.format(FmtCode.Close) else "") + " " + target.toString + calc.format(FmtCode.Open) + sig + calc.format(FmtCode.Close)
+    def string(calc: Calculator): String = "def" + (if (priority.isDefined) calc.format(FmtCode.Open) + priority.get.string(calc) + calc.format(FmtCode.Close) else "") + " " + target.toString + calc.format(FmtCode.Open) + sig.string(calc) + calc.format(FmtCode.Close)
   }
   
   sealed trait DefTarget {
@@ -127,7 +127,7 @@ object Ast {
   }
 
   case class Lambda(sig: Signature, code: Expression, definitionCode: Expression) extends Expression {
-    override def string(calc: Calculator): String = calc.format(FmtCode.Lambda) + sig + calc.format(FmtCode.Follow) + definitionCode.string(calc)
+    override def string(calc: Calculator): String = calc.format(FmtCode.Lambda) + sig.string(calc) + calc.format(FmtCode.Follow) + definitionCode.string(calc)
   }
   object Lambda {
     def apply(sig: Signature, code: Expression): Lambda = Lambda(sig, code, code)
@@ -186,7 +186,7 @@ object Ast {
 
   case class Signature(names: Vector[String], vararg: Boolean) {
     lazy val descriptor: Descriptor = Descriptor(names.length, if (names.isEmpty) false else vararg)
-    override def toString: String = names.mkString(",") + (if (vararg) "..." else "")
+    def string(calc: Calculator): String = names.mkString(calc.format(FmtCode.ElementSep)) + (if (vararg) calc.format(FmtCode.VarArg) else "")
   }
   object Signature {
     val Empty: Signature = new Signature(Vector(), false)

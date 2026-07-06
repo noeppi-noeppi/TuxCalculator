@@ -23,7 +23,7 @@ class MatchFunction(val entries: Vector[MatchFunctionEntry], val definitionCode:
 }
 
 // mainGuard and code are lambda functions with the same signature.
-// They can must called with unpacked varargs.
+// They must be called with unpacked varargs.
 // element guards are 0 argument lambda functions that return the guard function
 // this is to prevent them from being eagerly bound in non-eager mode.
 class MatchFunctionEntry(val sig: Signature, val elementGuards: Vector[Option[MathFunction]], val mainGuard: Option[MathFunction], val code: MathFunction) {
