@@ -154,16 +154,6 @@ object Ast {
     override def string(calc: Calculator): String = name + calc.format(FmtCode.Partial) + calc.format(FmtCode.Open) + args.map(_.string(calc)).mkString(calc.format(FmtCode.ElementSep)) + calc.format(FmtCode.Close)
   }
   
-  case class ShorthandInvocation(name: String, partialArgs: Vector[Ast.Expression], arg: Expression) extends Expression {
-    override def string(calc: Calculator): String = {
-      if (partialArgs.isEmpty) {
-        name + " " + arg.string(calc)
-      } else {
-        name + calc.format(FmtCode.Partial) + calc.format(FmtCode.Open) + partialArgs.map(_.string(calc)).mkString(calc.format(FmtCode.ElementSep)) + calc.format(FmtCode.Close) + calc.format(FmtCode.Open) + arg.string(calc) + calc.format(FmtCode.Close)
-      }
-    }
-  }
-  
   case class Application(value: Expression, args: Vector[PartialArgument]) extends Expression {
     override def string(calc: Calculator): String = value.string(calc) + calc.format(FmtCode.Open) + args.map(_.string(calc)).mkString(calc.format(FmtCode.ElementSep)) + calc.format(FmtCode.Close)
   }

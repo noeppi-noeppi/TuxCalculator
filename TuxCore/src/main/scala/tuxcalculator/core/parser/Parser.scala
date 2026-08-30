@@ -199,7 +199,10 @@ class CalculatorParsers(val ctx: ParsingContext) extends Parsers  {
       case h :: t => solution(t) match {
         case r @ Success(_, _) => r
         case _ => post_expression(h.rest) match {
-          case Success(expr, nextInp) => Success(h.calls.foldLeft(expr)((expr, sf) => Ast.ShorthandInvocation(sf.name, sf.args.toVector, expr)), nextInp)
+          case Success(expr, nextInp) => Success(h.calls.foldLeft(expr)((expr, sf) => sf.args.toVector match {
+            case Vector() => Ast.Invocation(sf.name, Vector(expr))
+            case partialArgs => Ast.Application(Ast.PartialInvocation(sf.name, partialArgs), Vector(expr))
+          }), nextInp)
           case fail => fail
         }
       }
