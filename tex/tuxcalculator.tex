@@ -24,34 +24,34 @@
 \begin{document}
     \begin{center}
         {\Huge\fontsize{37pt}{37pt}\selectfont T\kern-0.425exu\kern-0.069exx\kern0.075exCalculator}\hspace*{12pt}{\footnotesize Version \texttt{\input{version.txt}}}
-        
+
         \vspace*{24pt}
         \url{https://github.com/noeppi-noeppi/TuxCalculator}
     \end{center}
     \vspace*{48pt}
-    
+
     \textit{TuxCalculator} is a text-based calculator written in \textsl{Scala}.
     It can be used from the terminal or as a graphical application with a minimal GUI\@.
     \vspace*{12pt}
-    
+
     \tableofcontents
     \clearpage
-    
+
     \section{Introduction}\label{sec:introduction}
     \textit{TuxCalculator} is a text-based calculator.
-    That means, expressions are typed in as text and then evaluated to give a result.
+    That means expressions are typed in as text and then evaluated to give a result.
     You can get TuxCalculator at \verb|https://github.com/noeppi-noeppi/TuxCalculator|.
-    
+
     TuxCalculator is written in Scala and uses the following external libraries:
     \begin{itemize}
-        \item The scala library as well as the scala combinator parsing module: \url{https://www.scala-lang.org/}
+        \item The Scala library as well as the Scala combinator parsing module: \url{https://www.scala-lang.org/}
         \item \textsl{JOpt Simple}: \url{https://jopt-simple.github.io/jopt-simple/}
         \item \textsl{big-math}: \url{https://eobermuhlner.github.io/big-math/}
         \item \textsl{commons-text}: \url{https://commons.apache.org/text/}
         \item \textsl{java-gnome}: \url{https://java-gnome.sourceforge.net/}
         \item \textsl{jline3}: \url{https://github.com/jline/jline3/}
     \end{itemize}
-    
+
     To start the calculator, simply execute the \verb|JAR|-file using at least Java 21.
     It accepts the following options:
     \begin{center}
@@ -63,123 +63,123 @@
             \verb|--ini|                                                                           & Don't load default definitions. See section~\ref{subsec:inimode}                                              \\
             \verb|--fmt=|\argument{format}                                                         & Specify a format to use. See section~\ref{subsec:inimode}                                                     \\
             \verb|--no-rc| \newline \verb|--rc-file=|\argument{path}                               & Control whether to load an RC-file. See Section~\ref{subsec:rcfile}                                           \\
-            \verb|--history-size|\argument{integer} \newline \verb|--history-file=|\argument{path} & Control, the amount of commands to persist between calculator runs and the file used to store them.           \\
+            \verb|--history-size|\argument{integer} \newline \verb|--history-file=|\argument{path} & Control the number of commands to persist between calculator runs and the file used to store them.           \\
         \end{tabular}
     \end{center}
     Once the calculator is running, statements can be entered and will be evaluated.
     For example, if you enter \verb|1 + 1| the calculator responds \verb|2|.
-    
+
     \subsection{Frontends}\label{subsec:frontends}
     TuxCalculator can run on different frontends.
     The frontend can be set using the \verb|--gui| or \verb|--nogui| command line options.
 
     \paragraph{The text frontend} can be set using \verb|--gui=text| or \verb|--nogui| and is the default if Java is running in \textsl{headless} mode or \textit{TuxCalculator} was started in \verb|ini|-mode (see section~\ref{subsec:inimode}).
     It reads from the standard input and outputs the result after each line.
-    
+
     \paragraph{The GTK frontend} can be set using \verb|--gui=gtk| and is the default if TuxCalculator can find \textsl{java-gnome} bindings.
     These have to be located at \texttt{/usr\~/share\~/java\~/gtk.jar} and are part of the \texttt{libjava-\~gnome-\~java} package on Ubuntu.
-    It uses \textsl{GTK} to create the window, which makes it look like a native application on linux.
-    
+    It uses \textsl{GTK} to create the window, which makes it look like a native application on Linux.
+
     \paragraph{The JavaFX frontend} can be set using \verb|--gui=jfx| and is the default if TuxCalculator can't use \verb|gtk| but can find \textsl{JavaFX} on the module path.
     Some JDK distributions don't include JavaFX by default.
     In that case, the JavaFX modules must be manually added to the module path in order to use the JavaFX frontend.
-    
+
     \paragraph{The swing frontend} can be set using \verb|--gui=swing| and is the default if TuxCalculator can neither use \verb|gtk| nor \verb|jfx| and is not running in headless mode.
     It uses Java-Swing to create the window, which doesn't look like a native application at all but is platform independent.
-    
+
     \subsection{RC-File}\label{subsec:rcfile}
     Whenever TuxCalculator starts, it tries to load definitions from an \textit{rc-file} unless the \verb|--no-rc| option is given.
     The default location for that file is \verb|~/.init.tuxc|.
     The \textit{rc-file} can, for example, define frequently used functions or constants or set the decimal separator to a comma (See section~\ref{subsec:decimal-comma}).
 
     \subsection{Android}
-    There is also a TuxCalculator android app.
+    There is also a TuxCalculator Android app.
     It loads the \verb|plain| format by default, however a different format file can be placed in \texttt{\string~/Android\~/media\~/tuxcalculator.android\~/init.tuxf}.
     Format file creation is not supported on Android though.
     An RC-file can also be loaded from \texttt{\string~/Android\~/media\~/tuxcalculator.android\~/init.tuxc}.
-    
+
     \section{Entering input}\label{sec:entering-input}
-    This section explains the language, the calculator understands.
+    This section explains the language the calculator understands.
     Input is read line by line.
     Each line contains exactly zero or one statement{\small(s)}.
     There are no multiline statements, and multiple statements can't go into one line.
-    
+
     \subsection{Void}\label{subsec:void}
-    \verb|void| is a special value that causes every expression, it is used in to evaluate to \verb|void|.
+    \verb|void| is a special value that causes every expression it is used in to evaluate to \verb|void|.
     It is used as a result for commands which have no result.
-    
+
     \subsection{Numbers}\label{subsec:numbers}
     All numbers are complex decimals rounded to 24 significant places by default, where only 16 decimal places are shown.
     The precision can be changed by setting the \verb|precision| property (see section~\ref{subsec:precision}).
-    
+
     Numbers consist of an integral part, a fractional part and an exponent.
     The integral part is a non-empty sequence of digits.
     The fractional part is a decimal separator followed by a non-empty sequence of digits.
     The exponent is the letter \verb|e| or \verb|E| followed by an optional sign and a non-empty sequence of digits.
     The exponent is optional and can be omitted.
     It is also possible to omit either the integral or the fractional part but never both.
-    
+
     Examples for valid numbers:
     \begin{verbatim}
         127   2.126   2e10   .3E-8
     \end{verbatim}
     Note that when you enter \verb|-1| this is negation operator applied to the number one.
-    It is not possible to type in negative or complex numbers as single number literals, both require usage of operators and/or constants.
-    
+    It is not possible to type in negative or complex numbers as single number literals; both require usage of operators and/or constants.
+
     \subsection{Booleans}\label{subsec:booleans}
     There are two boolean values: \verb|true| and \verb|false|.
-    They are used for logic but in most cases behave like the numbers $ 1 $ and $ 0 $ respectively.
+    They are used for logic, but in most cases behave like the numbers $ 1 $ and $ 0 $ respectively.
     When using a non-boolean value where a boolean value is expected, every value will behave like \verb|true|, except the value \verb|false|, the number $ 0 $, the empty list and zero-matrices (matrices  which contain only false values).
-    
+
     \subsection{Variables}\label{subsec:variables}
     Variables start with a letter and are followed by zero or more letters and digits.
     They hold a value and can be used instead of that value.
     For example, \verb|e^3| is the constant $ e $ raised to the third power.
-    
+
     As functions are values, variables can also hold functions, in which case they are callable.
     An example is the identity function, which is available as the variable \verb|id|.
     \verb|id(3)| gives $ 3 $ for example.
-    
+
     Note that a global function and a variable can coexist with the same name.
     Suppose you have a variable and a global function named \verb|f|.
     Just the string \verb|f| gives the content of the variable.
     \verb|f()| however invokes the global function.
     To call the variable, use \verb|(f)()|.
-    
+
     \subsubsection{Character escaping}
     Sometimes, it's desirable to use a character in an identifier that has a different meaning.
     In that case, any characters can be put between two backticks to form an identifier.
     \verb|`+`| for example, is a variable named \verb|+|.
 
     The text between the backticks supports the same escape sequences as defined in the Java Language Specification except for line continuation.
-    
+
     \subsubsection{Answer}
     The special variable \verb|?| stores the result of the last evaluated expression that was not an error.
     Initially, it is \verb|void|.
-    \verb|?| can also be used in functions to reference the last answer at the point, the function is called.
-    
+    \verb|?| can also be used in functions to reference the last answer at the time the function is called.
+
     \subsection{Error handling}\label{subsec:error-handling}
     To support error handling, there is a type of value called \textsl{error}.
     An error value can be created by placing arbitrary text between double quotation marks.
     The error text supports the same escape sequences as identifier character escaping.
     Any expression that contains an error value will have that error value as a result, so the error propagates down and causes the whole expression to result in an error.
-    This also includes \verb|void| expressions, expressions containing both \verb|void| and an error value will yield the error value.
+    This also includes \verb|void| expressions; expressions containing both \verb|void| and an error value will yield the error value.
     Errors are created when trying to evaluate invalid expressions, like division by zero.
-    
+
     Errors also have a trace that keeps track of the expressions in which they appeared before reaching the user.
-    In graphical frontends, the trace of an error is shown when hovering the error.
+    In graphical frontends, the trace of an error is shown when hovering over the error.
     In the text frontend, it is possible to view the error trace by pressing \verb|Ctrl| + \verb|T| after an erroneous result.
-    
+
     \subsection{Lists}\label{subsec:lists}
     Lists are ordered collections of values and can be written like this:
     \begin{verbatim}
         [1, 2, 3]   [1, l..., 2]
     \end{verbatim}
-    In the second example, the list \verb|l| is \textsl{splatted} into the new list, meaning all its elements get individual elements in the new list.
-    
+    In the second example, the list \verb|l| is \textsl{splatted} into the new list, meaning all its elements become individual elements in the new list.
+
     List elements can be accessed by applying the list to some argument: \verb|l(1)|.
-    Indices start at $ 0 $, so \verb|l(1)| gives the lists \textsl{second} element.
-    
+    Indices start at $ 0 $, so \verb|l(1)| gives the list's \textsl{second} element.
+
     \subsection{Vectors \& Matrices}\label{subsec:vectors-matrices}
     Matrices are non-empty rectangular tables of values.
     They are defined like this:
@@ -199,7 +199,7 @@
     Unlike with lists, indices start at 1.
 
     \subsection{Formal Polynomials}\label{subsec:polynomials}
-    Polynomials are formal objects that behave similar to polynomic functions with complex coefficients but can also be added, subtracted, multiplied and divided.
+    Polynomials are formal objects that behave similarly to polynomial functions with complex coefficients but can also be added, subtracted, multiplied and divided.
     TuxCalculator defines the polynomial variable $ X $ which can be used to construct polynomials.
     \begin{verbatim}
         X^2 - 1
@@ -210,7 +210,7 @@
     Note that not all polynomials can be divided.
     TuxCalculator will only allow division of divisible polynomials by default.
     However, you can use the \verb|//| operator to drop any remainder and divide any polynomials.
-    
+
     Polynomials can be applied to arguments:
     \begin{verbatim}
         (X^2 - 1)(4)              15
@@ -218,7 +218,7 @@
     \end{verbatim}
     Unlike the coefficients, the argument does not have to be a number. It just has to be something that can be summed up, has a scalar and an inner multiplication.
     This includes numbers, matrices and other polynomials.
-    
+
     \subsection{Functions \& Lambdas}\label{subsec:lambdas}
     Lambdas are anonymous functions that take zero or more parameters and return a value.
     A lambda is defined like this:
@@ -226,19 +226,19 @@
         \a, b -> a + b
     \end{verbatim}
     which is a function that takes two arguments and adds them up.
-    
+
     The function body is lazily bound unless the \verb|eager| property is set (see section~\ref{subsec:eager}).
     That means the result of applying the function \verb|\-> a| changes whenever the value of \verb|a| changes.
-    
+
     The last argument to a function can be \textsl{vararg}.
     In that case, all arguments that are left are packed into a list and passed to the function as a single argument.
     The function \verb|\a... -> a| creates a list of all its arguments.
-    
+
     \subsubsection{Calling functions}
     Functions are called using parentheses with their arguments.
     It is possible to \textsl{splat} a list or vector into multiple arguments:
     \verb|f(l...)| passes all elements of the list \verb|l| to the function as separate arguments.
-    
+
     A function with a single argument that does not contain operators can also be called without parentheses like \verb|ln 2|.
     However, \verb|ln -2| does not work as it contains a \verb|-| operator and is therefore interpreted as $ 2 $ subtracted from the variable \verb|ln|.
 
@@ -255,11 +255,11 @@
     If no variable with the name \verb|sqrt| exists, it can also be written as \verb|sqrt|.
     The second value is the minus function.
     If applied to one single argument, it behaves like the unary minus operator.
-    If applied to two or more arguments, it treats them as if they were written in an operator chain without any parenthesis.
+    If applied to two or more arguments, it treats them as if they were written in an operator chain without any parentheses.
     That means associativity of the operator is taken into account.
     The third value is the list bracket function.
     This function will make a list from all its arguments.
-    
+
     \subsubsection{Match functions}
     A match function is a function that matches its arguments against multiple patterns and applies the expression associated with the first matching pattern.
     Suppose you have a function \verb|iseven| that checks whether a number is even.
@@ -284,25 +284,25 @@
         \[(a,b): a>b -> 42 ; (a,b) -> 0]
     \end{verbatim}
     This function evaluates to $ 42 $ whenever the first argument is larger than the second, $ 0 $ otherwise.
-    
+
     \subsection{Partial application}\label{subsec:partial-application}
     Functions can be partially applied.
     This fixes some arguments in place and creates a new function that expects the remaining arguments and calls the old function, adding all the partially applied arguments as well.
     Take the \verb|log| function: \verb|log(b,a)| computes the logarithm of $ a $ base $ b $.
     A partial application can fix the base in place and produce a new function:
     \verb|log_(e)| is a function which takes a single argument and calculates the natural logarithm.
-    
+
     If a function is partially applied to a single argument that consists of only a number, variable or reference, the parentheses can be omitted.
     Thus, the above example could also be written as \verb|log_e|.
-    
+
     Partial application also supports placeholders that are not partially applied but will be filled in when the function is called.
     For example \verb|clamp_(_,0,1)| is a function that takes a single value and clamps it to the interval $ [0;1] $.
     The call \verb|clamp_(_,0,1)(x)| is equivalent to \verb|clamp(x,0,1)|.
     If the argument list contains at least a single placeholder, the underscore between the function and the argument list can be omitted, so the above function can also be written as \verb|clamp(_,0,1)|.
 
     It is possible to use shorthand calling on partially applied functions as in \verb|log_e 2|.
-    However, \verb|log_(e) 2| doesn't work, shorthand calling can't be used with partial application in parenthesis style.
-    
+    However, \verb|log_(e) 2| doesn't work; shorthand calling can't be used with partial application in parenthesis style.
+
     \subsection{Operators}\label{subsec:sign-operators}
     \paragraph{Sign operators} are unary operators written in front of an expression.
     Most notably, \verb|+| {\small(identity on numbers)} and \verb|-| {\small(negates its argument)}.
@@ -310,7 +310,7 @@
     \paragraph{Postfix operators} are the opposite.
     They are written after an expression.
     The factorial for example, gives $ 120 $ when applied to the number five like this: \verb|5!|.
-    
+
     \paragraph{Binary operators} are written between expressions.
     They can be either left-associative or right-associative.
     \begin{verbatim}
@@ -332,8 +332,8 @@
               The arguments must follow a rectangular shape.
     \end{itemize}
     A bracket function is uniquely defined by a combination of an opening and closing token.
-    That means, multiple brackets with the same opening token can coexist as long as they have the same kind and different closing tokens.
-    
+    That means multiple brackets with the same opening token can coexist as long as they have the same kind and different closing tokens.
+
     \subsection{Order of operations}\label{subsec:order-of-operations}
     The order of operations is defined as follows:
     \begingroup
@@ -346,10 +346,10 @@
         \item Binary operators ordered by their \textsl{priority} value from highest to lowest
     \end{enumerate}
     \endgroup
-    
+
     \section{Commands}\label{sec:commands}
     Besides expressions, TuxCalculator knows a few commands that can mutate state, such as defining variables or functions.
-    
+
     \subsection{\texttt{let}}\label{subsec:cmd-let}
     The \verb|let| command {\small(re)}defines variables.
     The syntax is
@@ -357,9 +357,9 @@
         let \argument{name} \\
         let \argument{name} = \argument{expression}
     \end{code}
-    The first variant sets a variable to the last answer, the second variant sets a variable to the provided value.
+    The first variant sets a variable to the last answer; the second variant sets a variable to the provided value.
     For example after \verb|let pi = 3|, the variable \verb|pi| is equal to $ 3 $.
-    
+
     \subsection{\texttt{def}}\label{subsec:cmd-def}
     The \verb|def| command {\small(re)}defines global functions and operators.
     The syntax is
@@ -370,10 +370,10 @@
     If \verb|name| is a sign, an operator or postfix name, that operator is redefined.
     Binary operators must be defined using exactly two arguments, unary operators using exactly one argument.
     The priority is optional and may only be added when defining binary operators.
-    It is an expression for an integer setting that operators' priority.
+    It is an expression for an integer setting that operator's priority.
     Higher priorities are evaluated first.
-    Also \textsl{even} priorities cause the operator to be left-associative, while \textsl{odd} priorities cause it to be right associative.
-    
+    Also \textsl{even} priorities cause the operator to be left-associative, while \textsl{odd} priorities cause it to be right-associative.
+
     If \verb|name| is an opening bracket followed by a closing bracket, \verb|def| defines a bracket.
     The bracket is uniquely identified by the opening delimiter but must always be closed with the closing delimiter given at definition time.
     The type of bracket is determined by the \textsl{catcode} of the opening delimiter (See section~\ref{subsec:catcodes}).
@@ -384,15 +384,14 @@
         \item \textsl{Tertiary brackets} must be vararg with at most two positional arguments.
               They are applied to the height, then the width and then all the given element values flattened.
     \end{itemize}
-    
-    If \verb|name| is an identifier, \verb|def| defines a function.
-    A function is different to a variable in that it cannot be used as a value.
+
+    If \verb|name| is an identifier, \verb|def| defines a global function.
     It can be invoked directly using its name.
     A value corresponding to a global function can be obtained using a reference: \verb|@sqrt|.
-    
+
     The syntax of \verb|def| is pretty much equal to the syntax of lambdas (see section~\ref{subsec:lambdas}).
     Just like with lambdas, vararg functions are possible.
-    
+
     It is possible to define multiple functions with the same name.
     When the function is applied to $ n $ arguments, the calculator decides which function to call based on the following rules:
     \begingroup
@@ -411,7 +410,7 @@
         def f(a...)       = 2
         def f(a,b,c,l...) = 3
     \end{verbatim}
-    
+
     \subsection{\texttt{rem}}\label{subsec:cmd-rem}
     The \verb|rem| command undefines variables and global functions.
     The syntax is
@@ -419,7 +418,7 @@
         rem \argument{name}
     \end{code}
     Its result is an integer stating how many definitions have been removed.
-    
+
     \subsection{\texttt{set}}\label{subsec:cmd-set}
     Sets a calculator property.
     The syntax is
@@ -428,11 +427,11 @@
     \end{code}
     See section~\ref{sec:calculator-properties} for details.
     The \texttt{set} command is also used to set \textit{formatting properties} described in section~\ref{subsec:format-codes}.
-    
+
     \subsection{\texttt{cat}}\label{subsec:cmd-cat}
     The \verb|cat| command can manipulate catcodes.
     See section~\ref{subsec:catcodes} for more information.
-    
+
     \subsection{\texttt{dump}}\label{subsec:cmd-dump}
     Command to create format files.
     See section~\ref{subsec:inimode} for more information.
@@ -440,9 +439,9 @@
     \section{Calculator Properties}\label{sec:calculator-properties}
     TuxCalculator knows a few properties that alter the behaviour of the calculator.
     These can be changed using the \verb|set| command (section~\ref{subsec:cmd-set}).
-    
+
     \subsection{\texttt{precision}}\label{subsec:precision}
-    The \verb|precsision| is a positive integer that defines the number of significant decimal places used for numeric computations.
+    The \verb|precision| is a positive integer that defines the number of significant decimal places used for numeric computations.
     It defaults to $ 24 $, however, it can be arbitrarily large.
     Note that this affects any computation.
     Consider the following two commands executed in order:
@@ -453,22 +452,22 @@
     The first command sets the precision to $ 1 $ meaning every number has only one significant place.
     The second command evaluates the expression $ 16 $ which when rounded to a single decimal place gives $ 2 \cdot 10^1 $.
     So after executing both commands, the precision will actually have a value of $ 20 $.
-    
+
     \subsection{\texttt{output}}\label{subsec:output}
     The \verb|output| property sets the precision used for printing results.
     It defaults to $ 16 $ however, it can be arbitrarily large.
     If \verb|output| is $ 0 $, the value of \verb|precision| will be used for output as well.
     Performing calculations on a higher precision internally than outputting to the user helps to mitigate rounding errors.
-    
+
     \subsection{\texttt{truncate}}\label{subsec:truncate}
     \verb|truncate| is a non-negative integer that defaults to $ 0 $.
     If set to a value greater than $ 0 $, this is the maximum length of output when formatting a result.
     If the formatted result is longer than the value of \verb|truncate|, it is truncated and $ \cdots $ is added to mark truncation.
-    
+
     \subsection{\texttt{eager}}\label{subsec:eager}
     \verb|eager| is a boolean value that starts out \verb|false|.
-    The value of \verb|eager| affects, how the calculator binds values to free variables and operators.
-    
+    The value of \verb|eager| affects how the calculator binds values to free variables and operators.
+
     By default, binding roughly takes place when a piece of code is executed.
     There is an exception, which is a lambda body.
     Lambda bodies are fully bound whenever the lambda is executed which means values in a nested lambda returned by an outer lambda freeze once the outer lambda is computed.
@@ -482,8 +481,8 @@
         l1(3)                         3
         l2(3)                         6
     \end{verbatim}
-    When \verb|eager| is \verb|true|, every free value in every expression will be bound the moment, the expression is typed in.
-    For example the following statements behave differently depending on the value of \verb|eager|:
+    When \verb|eager| is \verb|true|, every free value in every expression will be bound the moment the expression is typed in.
+    For example, the following statements behave differently depending on the value of \verb|eager|:
     \begin{verbatim}
         let a = 1
         def f() = a
@@ -491,33 +490,33 @@
         f()
     \end{verbatim}
     Without eager binding, the call to \verb|f()| gives $ 2 $ as usual.
-    However, if eager binding is enabled, it gives $ 1 $ as \verb|a| is bound to $ 1 $ the moment, the function is defined.
+    However, if eager binding is enabled, it gives $ 1 $ as \verb|a| is bound to $ 1 $ the moment the function is defined.
     Eager binding also affects lambda bodies, \verb|ans|, function references and operators.
-    
+
     \subsection{\texttt{normalization}}\label{subsec:normalization}
-    \verb|normalization| controls, how TuxCalculator should normalize its input.
-    Possible values are an empty error token for no normalization, \verb|"nfc"| or \verb|"nfd"| for the respective normalisation forms defined in the unicode standard.
+    \verb|normalization| controls how TuxCalculator should normalize it's input.
+    Possible values are an empty error token for no normalisation, \verb|"nfc"| or \verb|"nfd"| for the respective normalisation forms defined in the Unicode standard.
     The default is \verb|nfc|.
     Although there is probably no practical use for it, TuxCalculator also allows the compatibility decomposition to be used (via \verb|"nfkc"| or \verb|"nfkd"|).
-    
+
     \subsection{\texttt{highlight}}\label{subsec:highlight}
-    \verb|highlight| controls, whether the calculator should report highlighting data to the frontend.
+    \verb|highlight| controls whether the calculator should report highlighting data to the frontend.
     It defaults to \verb|true|.
-    Only the text, GTK and Android frontends supports syntax highlighting, other frontends will ignore this property.
-    
+    Only the text, GTK and Android frontends support syntax highlighting, other frontends will ignore this property.
+
     \subsection{\texttt{polar}}\label{subsec:polar}
-    \verb|polar| controls, how complex numbers are formatted.
+    \verb|polar| controls how complex numbers are formatted.
     It defaults to \verb|""| (complex numbers are formatted as $ a + bi $).
     It can also take values \verb|"rad"| and \verb|"deg"| for formatting complex numbers in polar form with the angle given in radians or degrees respectively.
     If assigned to a non-error value, a \textsl{true} value is treated as \verb|"rad"|, a \textsl{false} value is treated as \verb|""|.
-    
+
     \subsection{\texttt{autoref}}\label{subsec:autoref}
     \verb|autoref| controls whether references to undefined variables are automatically converted into function references.
     It defaults to \verb|true|.
-    
+
     \section{Advanced}\label{sec:advanced}
     This section describes advanced features of TuxCalculator that are not necessary but still useful for using TuxCalculator and provide greater insight in how it works.
-    
+
     \subsection{Catcodes}\label{subsec:catcodes}
     When the calculator is parsing input, it reads the text character by character, assigning each character a \TeX-inspired \textit{catcode}.
     TuxCalculator can also assign a catcode to a sequence of characters.
@@ -547,7 +546,7 @@
         \verb|end match|       & Behaves exactly as \verb|end| but can also be used to end match functions. \\
         \verb|lambda|          & Start of a lambda. \\
         \verb|follow|          & Separator for lambda parameters and body. \\
-        \verb|guard |          & Start of a guard. \\
+        \verb|guard|           & Start of a guard. \\
         \verb|escape|          & Causes every character until the next escape to be parsed as letter catcode. \\
         \verb|special|         & Access to builtin specials. See section~\ref{subsec:inimode}. \\
         \verb|comment|         & Start of a line comment. \\
@@ -559,22 +558,22 @@
     \end{longtable}
     Catcodes are frozen once a statement has been typed in.
     All changes made to the catcodes will only affect later lines.
-    Changing catcodes in accomplished by the \verb|cat| command.
+    Changing catcodes is accomplished by the \verb|cat| command.
     It has the following syntax:
     \begin{code}
         cat "\argument{character}" = \argument{catcode}
     \end{code}
-    Note that actually the commands, like all the other language constructs expect an error and an assignment token, so with different catcodes, they may look different.
+    Note that actually the commands, like all the other language constructs, expect an error and an assignment token, so with different catcodes, they may look different.
     Also note that it is easily possible to lock yourself out of the calculator, for example by removing the \verb|error| catcode from \verb|"| without setting a replacement as it won't be possible to change catcodes any longer.
-    
+
     While each single character always has a catcode (if nothing was set, its \verb|invalid|), only specific longer sequences of characters have a dedicated catcode.
     The catcode of a longer sequence of characters can be unset by assigning it the \verb|invalid| catcode.
 
     \subsection{Format codes}\label{subsec:format-codes}
-    Whereas catcodes determine how TuxCalculator interprets input, format codes determine, how TuxCalculator \textit{displays} things.
-    A formatting code describes, how to display a certain thing.
-    Every formating code maps to a possibly empty string of characters.
-    
+    Whereas catcodes determine how TuxCalculator interprets input, format codes determine how TuxCalculator \textit{displays} things.
+    A formatting code describes how to display a certain thing.
+    Every formatting code maps to a possibly empty string of characters.
+
     For example, when an expression evaluates to the imaginary unit, TuxCalculator will look up the string stored with the formatting code \verb|imaginary| and use that to display the result.
     TuxCalculator knows about the following format codes:
     \begin{longtable}{p{0.2\textwidth}p{\dimexpr0.8\textwidth-3\tabcolsep\relax}}
@@ -609,7 +608,7 @@
         \verb|degree|          & Appended to the polar angle when showing complex numbers in degree-polar form. \\
         \verb|truncate|        & Marks truncation due to the \texttt{truncate} property. See section~\ref{subsec:truncate}. \\
     \end{longtable}
-    Changing format codes in accomplished by the \verb|set fmt| command with the following syntax:
+    Changing format codes is accomplished by the \verb|set fmt| command with the following syntax:
     \begin{code}
         set fmt \argument{format code} = "\argument{format string}" \\
     \end{code}
@@ -617,12 +616,12 @@
 
     \subsection{Error interpolation}\label{subsec:errinterp}
     The \verb|interpolate| catcode allows interpolating values from the calculator into error messages.
-    By default, there is no character assigned to this catcode but if you for example assigned the \verb|interpolate| to \verb|$|, you could write \verb|"$a"| to get an error which contains the value of the variable $ a $ as a string.
+    By default, there is no character assigned to this catcode but if you for example assigned the \verb|interpolate| catcode to \verb|$|, you could write \verb|"$a"| to get an error which contains the value of the variable $ a $ as a string.
     Only simple variables can be interpolated, no complex expressions or references.
     The specific rules for interpolation are outlined below:
     \begin{itemize}
         \item If the error token appears in a \verb|cat| or \verb|dump| command, no interpolation is performed.
-        \item Whenever a token with the \verb|interpolate| catcode is found that is not escaped by a backslash and immediately followed by a token with \verb|letter| or \verb|exp| catcode, the longest sequence of tokens with \verb|letter|, \verb|digit| or \verb|exp| catcodes is used as the name for a variable to interpolate.
+        \item Whenever a token with the \verb|interpolate| catcode is found that is not escaped by a backslash and is immediately followed by a token with \verb|letter| or \verb|exp| catcode, the longest sequence of tokens with \verb|letter|, \verb|digit| or \verb|exp| catcodes is used as the name for a variable to interpolate.
               If instead the \verb|interpolate| token is followed by a token with the \verb|escape| catcode, an escaped identifier is read using the standard escaping rules with the exception that every error token between the delimiting escape tokens must be escaped with a backslash.
         \item If the token after the last token in the variable name has the \verb|space| catcode, it is ignored.
               To get an actual space after the interpolation sequence, it has to be duplicated or escaped using a backslash.
@@ -631,17 +630,17 @@
               If that value is not an error value, it is inserted into the error string.
               Otherwise no interpolation is performed.
     \end{itemize}
-    
+
     \subsection{\texttt{ini}-Mode}\label{subsec:inimode}
-    Most functions and variables described so far, are actually not built into the core TuxCalculator itself.
+    Most functions and variables described so far are actually not built into the core TuxCalculator itself.
     They are part of the default format named \verb|plain| which is defined in a file named \verb|plain.tuxc| and bundled with the calculator.
-    
+
     Using the command line option \verb|--ini| stops TuxCalculator from loading any formats and puts it into \verb|--nogui| mode if no other frontend is specified.
     In \texttt{ini}-mode, only a few catcodes are set:
     \begin{center}
         \begin{tabular}{p{0.3\textwidth}p{0.5\textwidth}}
-            \verb|letter|  & All unicode letters.                \\
-            \verb|space|   & All unicode space characters.       \\
+            \verb|letter|  & All Unicode letters.                \\
+            \verb|space|   & All Unicode space characters.       \\
             \verb|digit|   & The digits \verb|0| to \verb|9|     \\
             \verb|error|   & The double quotation mark \verb|"|. \\
             \verb|assign|  & The equals sign \verb|=|.           \\
@@ -650,7 +649,7 @@
     \end{center}
     The format codes \verb|error|, \verb|assign| and \verb|special| are set accordingly.
     All other format codes are set to the empty string.
-    
+
     The calculator properties are initialised to the following values:
     \begin{center}
         \begin{tabular}{p{0.3\textwidth}p{0.5\textwidth}}
@@ -664,25 +663,25 @@
             \verb|autoref|       & \verb|false| \\
         \end{tabular}
     \end{center}
-    
+
     There are no variables or functions defined.
     Everything is defined on some specials that can be accessed using a \verb|special| catcode followed by an identifier.
     (for example, \verb|#pi| is the value of $ \pi $).
-    
+
     Specials are built into the calculator and can't be redefined.
     However, usually, there is no need to use them.
     That's why \verb|plain.tuxc| assigns the \verb|invalid| catcode to \verb|#| when it's done.
-    
+
     A list of all available specials can be found in section~\ref{sec:reference-special}.
-    
+
     Besides that, \verb|ini|-mode has a new (also \TeX-inspired) command named \verb|dump| which expects an error token specifying a file name.
     It will save the current state of the calculator into a binary file that can be used with the \verb|--fmt| option to load it back when starting the calculator.
     Note that format files are not compatible across versions of \textit{TuxCalculator} and need to be rebuilt whenever \textit{TuxCalculator} is updated.
-    
+
     \subsection{Decimal comma}\label{subsec:decimal-comma}
     There are languages that use the comma as a decimal separator.
     By changing the catcodes, TuxCalculator can do this as well.
-    However, if comma is assigned the decimal separator, a new character is needed for the element separator.
+    However, if comma is assigned the decimal separator catcode, a new character is needed for the element separator.
     A possible solution looks like this:
     \begin{verbatim}
         cat "."  = invalid
@@ -696,7 +695,7 @@
         set fmt element sep = "; "
         set fmt group sep   = " ;; "
     \end{verbatim}
-    
+
     \subsection{Defining new operators}\label{subsec:new-operators}
     In order to define new operators instead of just redefining existing ones, you need to change catcodes.
     For example, the hash sign has catcode \verb|invalid| by default.
@@ -712,7 +711,7 @@
     Lists all constants defined by the \textit{plain} format.
     \begin{longtable}{p{0.2\textwidth}p{\dimexpr0.8\textwidth-3\tabcolsep\relax}}
         $ pi $, $ \pi $     & The ratio of a circle's circumference to its diameter. \\
-        $ e $               & The euler number $ e $. \\
+        $ e $               & The Euler number $ e $. \\
         $ i $               & The imaginary unit $ i $. \\
         $ X $               & The identity polynomial $ X $. \\
         $ void $            & The void value. \\
@@ -721,7 +720,7 @@
         $ id $              & The identity function. \\
         $ nil $             & The empty list. \\
     \end{longtable}
-    
+
     \subsection{Brackets}
     Lists all brackets defined by the \textit{plain} format.
     \begin{longtable}{p{0.18\textwidth}p{0.02\textwidth}p{\dimexpr0.8\textwidth-4\tabcolsep\relax}}
@@ -730,14 +729,14 @@
         $ \mathopen{\#[} \cdots \mathclose{]} $           & \makebox[0pt][r]{tertiary}  & Creates a matrix from all its arguments. \\
         $ \mathopen{\#\{} \cdots \mathclose{\}} $         & \makebox[0pt][r]{tertiary}  & Joins multiple matrices given in a rectangular shape into one big matrix.
                                                                                           Their widths and heights must match, so that a rectangular matrix can be produced.
-                                                                                          Any element that is not a matrix is treated as a $ 1 \times 1 $ matrix containing that elment. \\
+                                                                                          Any element that is not a matrix is treated as a $ 1 \times 1 $ matrix containing that element. \\
         $ \mathopen{\langle} \cdots \mathclose{\rangle} $ & \makebox[0pt][r]{secondary} & Computes the scalar product of its arguments. \\
         $ \mathopen{\lfloor} \cdots \mathclose{\rceil} $  & \makebox[0pt][r]{primary}   & Rounds its argument to a whole number. \\
         $ \mathopen{\lceil} \cdots \mathclose{\rfloor} $  & \makebox[0pt][r]{primary}   & The same as $ \lfloor \cdots \rceil $. \\
         $ \mathopen{\lfloor} \cdots \mathclose{\rfloor} $ & \makebox[0pt][r]{primary}   & Rounds its argument to a whole number, always rounding towards $ -\infty $. \\
         $ \mathopen{\lceil} \cdots \mathclose{\rceil} $   & \makebox[0pt][r]{primary}   & Rounds its argument to a whole number, always rounding towards $ \infty $. \\
     \end{longtable}
-    
+
     \subsection{Sign operators}
     Lists all sign operators defined by the \textit{plain} format.
     \begin{longtable}{p{0.2\textwidth}p{\dimexpr0.8\textwidth-3\tabcolsep\relax}}
@@ -753,7 +752,7 @@
         $ \partial $            & Computes the derivative of a polynomial. \\
         $ \int $                & Integrates a polynomial. \\
     \end{longtable}
-    
+
     \subsection{Postfix operators}
     Lists all postfix operators defined by the \textit{plain} format.
     \begin{longtable}{p{0.2\textwidth}p{\dimexpr0.8\textwidth-3\tabcolsep\relax}}
@@ -761,15 +760,15 @@
         $ !! $     & The double factorial. $ n!! = \prod\limits_{k=1}^{\lceil n/2 \rceil} n -2 \cdot k + 2 $. \\
         $ ^\circ $ & Converts a number from degrees to radians. $ 180^\circ = \pi $.
     \end{longtable}
-    
+
     \subsection{Binary operators}
     Lists all binary operators defined by the \textit{plain} format and their priorities.
     \begin{longtable}{p{0.18\textwidth}p{0.02\textwidth}p{\dimexpr0.8\textwidth-4\tabcolsep\relax}}
-        $ \angle $                   & \makebox[0pt][r]{$  100 $} & $ radius \angle magnitude $ specifies a complex number in polar form. \\
+        $ \angle $                   & \makebox[0pt][r]{$  100 $} & $ magnitude \angle angle $ specifies a complex number in polar form. \\
         $ \hat{\;} $                 & \makebox[0pt][r]{$  -99 $} & $ a \hat{\;} n $ raises $ a $ to the $ n $th power.  \\
         $ \sqrt{\vphantom{0}} $      & \makebox[0pt][r]{$  -99 $} & $ n \sqrt{\vphantom{0}} a $ computes the $ n $th root of $ a $.  \\
         $ * $, $ \cdot $             & \makebox[0pt][r]{$ -200 $} & If either argument is a list and the other is a real number $ n $, repeats the list $ n $ times. Otherwise multiplies two numbers. \\
-        $ / $                        & \makebox[0pt][r]{$ -200 $} & If the first argument is a list, reduce the list from the right using the second argument: $ [ 1, 2, 3, 4 ]/f = f(1,f(2,f(3,4)))$. Otherwise divides two numbers. \\
+        $ / $                        & \makebox[0pt][r]{$ -200 $} & If the first argument is a list, reduces the list from the right using the second argument: $ [ 1, 2, 3, 4 ]/f = f(1,f(2,f(3,4)))$. Otherwise divides two numbers. \\
         $ // $                       & \makebox[0pt][r]{$ -200 $} & Performs truncating integer division. \\
         $ \div $                     & \makebox[0pt][r]{$ -200 $} & Divides two numbers. \\
         $ \% $                       & \makebox[0pt][r]{$ -200 $} & Calculates the signed modulo (remainder) of two numbers. \\
@@ -788,8 +787,8 @@
         $ <> $, $ \neq $             & \makebox[0pt][r]{$ -600 $} & Gets whether two values are different. \\
         $ < $                        & \makebox[0pt][r]{$ -600 $} & $ a < b $ gets whether the real number $ a $ is strictly smaller than $ b $. Always \verb|false| for non-real numbers. \\
         $ > $                        & \makebox[0pt][r]{$ -600 $} & $ a > b $ gets whether the real number $ a $ is strictly greater than $ b $. Always \verb|false| for non-real numbers. \\
-        $ <= $, $ \leq $             & \makebox[0pt][r]{$ -600 $} & $ a \leq b $ gets whether the real number $ a $ is smaller or equal to $ b $. Always \verb|false| for non equal, non-real numbers. \\
-        $ >= $, $ \geq $             & \makebox[0pt][r]{$ -600 $} & $ a \geq b $ gets whether the real number $ a $ is greater or equal to $ b $. Always \verb|false| for non equal, non-real numbers. \\
+        $ <= $, $ \leq $             & \makebox[0pt][r]{$ -600 $} & $ a \leq b $ gets whether the real number $ a $ is smaller than or equal to $ b $. Always \verb|false| for non-equal, non-real numbers. \\
+        $ >= $, $ \geq $             & \makebox[0pt][r]{$ -600 $} & $ a \geq b $ gets whether the real number $ a $ is greater than or equal to $ b $. Always \verb|false| for non-equal, non-real numbers. \\
         $ <=> $, $ \Leftrightarrow $ & \makebox[0pt][r]{$ -700 $} & Equivalence. Behaves like $ = $, except if used on lists, where order of elements and duplicates are ignored. \\
         $ => $, $ \Rightarrow $      & \makebox[0pt][r]{$ -700 $} & Logical implication. $ a \Rightarrow b $ is equivalent to $ \neg a \vee b $. \\
         $ \& $                       & \makebox[0pt][r]{$ -800 $} & Logical or bitwise \verb|AND|, deduplicated intersection of lists or vertical matrix joining. \\
@@ -806,7 +805,7 @@
         $ \sqcup $                   & \makebox[0pt][r]{$ -900 $} & Deduplicated disjunctive union of lists. \\
         $ \$ $                       & \makebox[0pt][r]{$ -999 $} & $ f\;\$\;a $ is $ f(a) $. \\
     \end{longtable}
-    
+
     \subsection{Functions}
     Lists all functions defined by the \textit{plain} format.
     \begin{longtable}{p{0.2\textwidth}p{\dimexpr0.8\textwidth-3\tabcolsep\relax}}
@@ -875,8 +874,8 @@
         $ \mathrm{range}(a, b, s) $                & $ \mathrm{range}(a, b) $ with step-size $ s $. Negative step-sizes behave as their absolute value. Step size $ 0 $ gives the list containing just the bounds. \\
         $ \mathrm{fill}(n, f) $                    & Equivalent to $ \mathrm{map}(\mathrm{range}(n), f) $ \\
         $ \mathrm{fill}(a, b, f) $                 & Equivalent to $ \mathrm{map}(\mathrm{range}(a, b), f) $ \tabgap
-        $ \mathrm{zip}(l_1, l\dots) $              & Takes any non-zero amount of some same-sized lists or matrices and produces a new list or matrix, whose element at index $ i $ is a list of all the elements at index $ i $ in the original lists or matrices. For example $ zip([1,2],[3,4]) $ yields $ [[1,3],[2,4]] $. \\
-        $ \mathrm{merge}(f, l_1, l\dots) $         & Takes any non-zero amount of some same-sized lists or matrices and produces a new list or matrix, whose element at index $ i $ is the function $ f $ applied to all the elements at index $ i $ in the original lists or matrices. For example $ merge({@+},[1,i],[1,4]) $ yields $ [1, 4 + 1i] $. \tabgap
+        $ \mathrm{zip}(l_1, l\dots) $              & Takes any non-zero number of some same-sized lists or matrices and produces a new list or matrix, whose element at index $ i $ is a list of all the elements at index $ i $ in the original lists or matrices. For example $ zip([1,2],[3,4]) $ yields $ [[1,3],[2,4]] $. \\
+        $ \mathrm{merge}(f, l_1, l\dots) $         & Takes any non-zero number of some same-sized lists or matrices and produces a new list or matrix, whose element at index $ i $ is the function $ f $ applied to all the elements at index $ i $ in the original lists or matrices. For example $ merge({@+},[1,i],[1,4]) $ yields $ [1, 4 + 1i] $. \tabgap
         $ \mathrm{sum}(n, f) $                     & Applies $ f $ to all integers in the interval $ [1;n] $ and sums up the results. \\
         $ \mathrm{sum}(a, b, f) $                  & Applies $ f $ to all integers in the interval $ [a;b] $ and sums up the results. \\
         $ \mathrm{prod}(n, f) $                    & Applies $ f $ to all integers in the interval $ [1;n] $ and multiplies the results. \\
@@ -925,7 +924,7 @@
         $ \mathrm{Si}(x) $                         & Computes the sine integral $ \int_0^x u^{-1}\,\sin u\,du $. \\
         $ \mathrm{Ci}(x) $                         & Computes the cosine integral $ -\int_x^{\infty} u^{-1}\,\sin u\,du $. \\
         $ \mathrm{prime}(n) $                      & Gets whether $ n $ is a prime number. \\
-        $ \mathrm{totient}(n) $                    & Computer the euler totient function $ \phi(n) $. \tabgap
+        $ \mathrm{totient}(n) $                    & Computes the Euler totient function $ \phi(n) $. \tabgap
         $ \mathrm{hyper}(n, a, b) $                & Calculates $ \mathrm{hyper}\,n(a, b) = a \mathop{\uparrow^{(n-2)}} b $, the $ n $-hyper operator. \\
         $ \mathrm{hyperlog}(n, a, b) $             & Calculates the $ n $-hyper logarithm.
                                                      The $ n $-hyper logarithm base $ a $ of $ b $ counts how often the $ n - 1 $-hyper logarithm base $ a $ needs to be applied to get a result smaller than $ 1 $.
@@ -977,18 +976,18 @@
         $ \mathrm{acsch}(x) $                      & Computes the hyperbolic arc cosecant of $ x $. \\
         $ \mathrm{acoth}(x) $                      & Computes the hyperbolic arc cotangent of $ x $. \\
     \end{longtable}
-    
+
     \section{Reference of specials}\label{sec:reference-special}
     Lists all specials known to \textit{TuxCalculator}.
     \begin{longtable}{p{0.2\textwidth}p{\dimexpr0.8\textwidth-3\tabcolsep\relax}}
         \verb|#abs|       & A function that computes the absolute value of its argument. \\
         \verb|#add|       & A function that adds two numbers, matrices or polynomials together. \\
         \verb|#adj|       & A function that computes the adjugate of a matrix. \\
-        \verb|#agm|       & A function that computes the arithmetic-geometric mean of tw o numbers. \\
-        \verb|#and|       & A function that computes logic or bitwise \verb|AND| of two booleans or integers. \\
+        \verb|#agm|       & A function that computes the arithmetic-geometric mean of two numbers. \\
+        \verb|#and|       & A function that computes logical or bitwise \verb|AND| of two booleans or integers. \\
         \verb|#asin|      & The arc sine function. \\
         \verb|#atan|      & The \verb|atan2| function. \\
-        \verb|#bernoulli| & Computes the bernoulli numbers. $ \mathrm{bernoulli}(1) = -\frac{1}{2} $. \\
+        \verb|#bernoulli| & Computes the Bernoulli numbers. $ \mathrm{bernoulli}(1) = -\frac{1}{2} $. \\
         \verb|#bezout|    & Takes two numbers or polynomials and yields a list containing the \textsl{B\'ezout coefficients} of those numbers.
                             The polynomial \textsl{B\'ezout coefficients} will always be chosen such that the $ \mathrm{gcd} $ is monic. \\
         \verb|#car|       & A function that gets the first element of a list or vector. \\
@@ -1008,7 +1007,7 @@
         \verb|#fill|      & $ \mathrm{fill}(m,f) $ applies $ f $ to each number from $ 0 $ (inclusive) to $ m $ (exclusive) and puts the results in a list.
                             $ \mathrm{fill}(h,w,f) $ makes a matrix with height $ h $ and width $ w $, where each element is obtained by calling $ f(row,col) $. \\
         \verb|#filter|    & $ \mathrm{filter}(l,f) $ applies $ f $ to each element in the list $ l $ and its index.
-                            Returns a new list with every element in $ l $ for that $ f $ returned \verb|true|. \\
+                            Returns a new list with every element in $ l $ for which $ f $ returned \verb|true|. \\
         \verb|#fl|        & $ \mathrm{fl}(n,p) $ floors $ n $ to precision $ p $. \\
         \verb|#fold|      & $ \mathrm{fold}(l,s,f) $ yields $ s $ for an empty list $ l $.
                             For a non-empty list, apply $ f $ to $ s, l(0) $ and fold it with the tail of $ l $. \\
@@ -1017,7 +1016,7 @@
                             The polynomial $ \mathrm{gcd} $ will always be monic. \\
         \verb|#ht|        & Takes a matrix and returns its height. \\
         \verb|#i|         & The imaginary unit. \\
-        \verb|#idx|       & $ \mathrm{idx}(l,i,f) $ gets the index of the first element in the list $ l $ for that $ f $ yields \verb|true| skipping the first $ i $ elements.
+        \verb|#idx|       & $ \mathrm{idx}(l,i,f) $ gets the index of the first element in the list $ l $ for which $ f $ yields \verb|true| skipping the first $ i $ elements.
                             If no element matches or $ i $ is greater than the list length, the result is \verb|-1|. \\
         \verb|#if|        & $ \mathrm{if}(p,a,b) $ results in $ a $ if $ p $ is \verb|true|, $ b $ otherwise. \\
         \verb|#im|        & A function that gets the imaginary part of a number. \\
@@ -1039,10 +1038,10 @@
         \verb|#memoize|   & Takes a function and returns a new function that invokes the old one but makes a best effort to memoize the results if called with the same arguments multiple times.
                             However, there is no guarantee that any caching is performed. \\
         \verb|#mflat|     & Takes a matrix of matrices and flattens them into one big matrix.
-                            Their widths and heights must match in a way, a rectangular matrix can be produced in the end. \\
+                            Their widths and heights must match in such a way, that a rectangular matrix can be produced. \\
         \verb|#mod|       & A function that computes the modulo of two numbers. \\
         \verb|#mul|       & A function that multiplies two numbers, matrices or polynomials. \\
-        \verb|#or|        & A function that computes logic or bitwise \verb|OR| of two booleans or integers. \\
+        \verb|#or|        & A function that computes logical or bitwise \verb|OR| of two booleans or integers. \\
         \verb|#pi|        & The value of the constant $ \pi $ for the current precision. \\
         \verb|#pol|       & Takes a list of coefficients and constructs a polynomial.
                             The leading coefficient should be the last element in the list. \\
@@ -1058,25 +1057,25 @@
         \verb|#t|         & The \verb|true| value. \\
         \verb|#tdiv|      & A function that divides two numbers, matrices or polynomials truncating any fractional part or ignoring any polynomial remainder. \\
         \verb|#v|         & The \verb|void| value. \\
-        \verb|#w|         & The lambert $ W $ function. \\
+        \verb|#w|         & The Lambert $ W $ function. \\
         \verb|#wd|        & Takes a matrix and returns its width. \\
-        \verb|#xor|       & A function that computes logic or bitwise \verb|XOR| of two booleans or integers. \\
+        \verb|#xor|       & A function that computes logical or bitwise \verb|XOR| of two booleans or integers. \\
         \verb|#y|         & Enables recursion by transforming a function $ f(s,a\dots) $ into a function $ g(a\dots) $ that calls $ f $ with the parameter $ s $ being equivalent to the function $ g $ itself. \\
         \verb|#zip|       & $ \mathrm{zip}(l,f) $ takes a list of same-sized lists or matrices $ l $, matches up elements between those depending on their index, applies $ f $ to these matched up elements and produces a new list or matrix containing all the results.
                           For example, $ \mathrm{zip}([[u,x],[v,y],[w,z]],f) = [f(u, v, w), f(x, y, z)] $ \\
     \end{longtable}
-    
+
     \subsection{Notes on some of the specials}\label{subsec:notes-special}
     \paragraph{\texttt{\#memoize}} is a powerful special for optimization intended to be used inside format files.
     It is usually not a good idea to expose this to the user.
     A memoized function can cache its results at any time and also drop them from the cache at any time.
     If such a function depends on values that change (variables, global functions, the answer value), it is unspecified which value the function will return.
-    
-    The only guarantee TuxCalculator gives is that a value that was cached in while the calculator precision was equal to $ p $ won't be used while the calculator precision is any value $ q $ where $ p \neq q $.
-    
-    You'll most likely make sure, one of the two cases below applies before memoizing a function $ f $:
+
+    The only guarantee TuxCalculator gives is that a value that was cached while the calculator precision was equal to $ p $ won't be used while the calculator precision is any value $ q $ where $ p \neq q $.
+
+    You should make sure that one of the two cases below applies before memoizing a function $ f $:
     \begin{itemize}
-        \item Any definition, $ f $ depends on (even transitively) was done in \textsl{eager} mode (see section~\ref{subsec:eager}).
+        \item Any definition $ f $ depends on (even transitively) was done in \textsl{eager} mode (see section~\ref{subsec:eager}).
         \item $ f $ only lives to the end of the current statement and is never returned as an expression (even transitively) in a way that it could be bound to a variable or the last answer.
     \end{itemize}
     If neither of these criteria apply, it's probably best to not use \verb|#memoize|.
