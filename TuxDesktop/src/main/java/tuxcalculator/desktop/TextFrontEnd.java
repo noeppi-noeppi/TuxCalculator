@@ -76,6 +76,7 @@ public final class TextFrontEnd extends DesktopFrontend {
                     .highlighter(highlighter)
                     .completer(completer)
                     .completionMatcher(completer)
+                    .option(LineReader.Option.MOUSE, false)
                     .option(LineReader.Option.COMPLETE_MATCHER_TYPO, false)
                     .option(LineReader.Option.DISABLE_EVENT_EXPANSION, true)
                     .option(LineReader.Option.AUTO_LIST, false)
@@ -101,6 +102,8 @@ public final class TextFrontEnd extends DesktopFrontend {
                     return err != null;
                 }
             });
+
+            reader.getKeyMaps().get(LineReader.MAIN).unbind("\\E[<", "\\E[", "\\E"); // Used for mouse support but makes backslash wait for another char
             reader.getKeyMaps().get(LineReader.MAIN).bind(new Reference("tuxc-show-trace"), KeyMap.ctrl('t'));
             new AutosuggestionWidgets(reader).enable();
 
