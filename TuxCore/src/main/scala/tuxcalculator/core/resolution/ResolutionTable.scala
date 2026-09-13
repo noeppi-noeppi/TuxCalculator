@@ -71,6 +71,7 @@ class ResolutionTable(private val calc: Calculator) {
     case Ast.DefTarget.Post(name) => post(name)
   }
 
+  def tabCompleteVariable: Set[String] = variables.keySet.toSet
   def tabCompleteIdentifier: Set[String] = (functions.keySet | variables.keySet).toSet
   def tabCompleteReferenceFunction: Set[String] = functions.keySet.toSet
   def tabCompleteReferenceOperator: Set[String] = (signs.keySet | operators.keySet | postfixes.keySet | primaries.keySet.map(_.name) | secondaries.keySet.map(_.name) | tertiaries.keySet.map(_.name)).toSet

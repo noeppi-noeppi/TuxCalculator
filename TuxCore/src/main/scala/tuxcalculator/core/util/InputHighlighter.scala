@@ -3,7 +3,7 @@ package tuxcalculator.core.util
 import tuxcalculator.api.TuxCalculator.{HighlightPart, HighlightType}
 import tuxcalculator.core.Calculator
 import tuxcalculator.core.data.{CalculatorCommands, CalculatorProperties}
-import tuxcalculator.core.lexer.{CatCode, CharacterMapping, FmtCode, Lookahead, TokResult}
+import tuxcalculator.core.lexer._
 
 import scala.collection.mutable
 import scala.collection.mutable.ListBuffer
@@ -223,8 +223,12 @@ object InputHighlighter {
     // Identifiers are not necessarily processed as a whole but may be added in pieces.
     // At this point however, they'll be merged together.
     // Replace identifiers that are globally defined with global highlight.
+    val globals: Set[String] = calc.properties(CalculatorProperties.Autoref) match {
+      case true => calc.resolution.tabCompleteIdentifier
+      case false => calc.resolution.tabCompleteVariable
+    }
     parts.map(part => {
-      if (part.`type`() == HighlightType.IDENTIFIER && calc.resolution.tabCompleteIdentifier.contains(part.content())) {
+      if (part.`type`() == HighlightType.IDENTIFIER && globals.contains(part.content())) {
         new HighlightPart(HighlightType.GLOBAL, part.content())
       } else {
         part
