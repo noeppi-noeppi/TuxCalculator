@@ -5,6 +5,7 @@ import org.gnome.gdk.ModifierType;
 import org.gnome.gdk.Rectangle;
 import org.gnome.gtk.*;
 import org.gnome.pango.Style;
+import org.gnome.pango.Underline;
 import org.gnome.pango.Weight;
 import tuxcalculator.api.TuxCalculator;
 
@@ -15,10 +16,7 @@ import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 
@@ -278,47 +276,38 @@ public class GtkFrontend extends GraphicalFrontend {
     }
     
     private Map<TuxCalculator.HighlightType, TextTag> createHighlightTags(TextTagTable table, boolean dark) {
-        TextTag number = new TextTag(table);
-        number.setForeground(dark ? "#afffff" : "#0000ff");
+        DesktopColors.ColorScheme scheme = dark ? DesktopColors.DARK : DesktopColors.LIGHT;
+
+        Map<TuxCalculator.HighlightType, TextTag> map = new HashMap<>();
+        for (TuxCalculator.HighlightType type : TuxCalculator.HighlightType.values()) {
+            Optional<DesktopColors.Style> style = scheme.get(type);
+            if (style.isPresent()) {
+                TextTag tag = new TextTag(table);
+                if (style.get().color().isPresent()) {
+                    tag.setForeground(String.format("#%06x", 0xFFFFFF & style.get().color().get().getRGB()));
+                }
+                if ((style.get().flags() & DesktopColors.Style.FLAG_BOLD) != 0) {
+                    tag.setWeight(Weight.BOLD);
+                } else if ((style.get().flags() & DesktopColors.Style.FLAG_SEMIBOLD) != 0) {
+                    tag.setWeight(Weight.SEMIBOLD);
+                }
+                if ((style.get().flags() & DesktopColors.Style.FLAG_OBLIQUE) != 0) {
+                    tag.setStyle(Style.OBLIQUE);
+                }
+                if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
+                    tag.setUnderline(Underline.SINGLE);
+                }
+                if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
+                    tag.setUnderline(Underline.SINGLE);
+                }
+                if ((style.get().flags() & DesktopColors.Style.FLAG_STRIKETHROUGH) != 0) {
+                    tag.setStrikethrough(true);
+                }
+                map.put(type, tag);
+            }
+        }
         
-        TextTag global = new TextTag(table);
-        global.setStyle(Style.OBLIQUE);
-        
-        TextTag operator = new TextTag(table);
-        operator.setForeground(dark ? "#00ff00" : "#008000");
-        operator.setWeight(dark ? Weight.NORMAL : Weight.SEMIBOLD);
-        
-        TextTag reference = new TextTag(table);
-        reference.setForeground(dark ? "#d7d701" : "#006666");
-        reference.setWeight(dark ? Weight.NORMAL : Weight.SEMIBOLD);
-        
-        TextTag special = new TextTag(table);
-        special.setForeground(dark ? "#ff00ff" : "#8600e6");
-        
-        TextTag error = new TextTag(table);
-        error.setForeground(dark ? "ff5f5f" : "#ff2a26");
-        
-        TextTag command = new TextTag(table);
-        command.setForeground(dark ? "#ffaf00" : "#000080");
-        command.setWeight(Weight.BOLD);
-        
-        TextTag construct = new TextTag(table);
-        construct.setForeground(dark ? "#faafff" : "#660e7a");
-        
-        TextTag comment = new TextTag(table);
-        comment.setForeground(dark ? "#949494" : "#808080");
-        
-        return Map.of(
-                TuxCalculator.HighlightType.NUMBER, number,
-                TuxCalculator.HighlightType.GLOBAL, global,
-                TuxCalculator.HighlightType.OPERATOR, operator,
-                TuxCalculator.HighlightType.REFERENCE, reference,
-                TuxCalculator.HighlightType.SPECIAL, special,
-                TuxCalculator.HighlightType.ERROR, error,
-                TuxCalculator.HighlightType.COMMAND, command,
-                TuxCalculator.HighlightType.CONSTRUCT, construct,
-                TuxCalculator.HighlightType.COMMENT, comment
-        );
+        return Collections.unmodifiableMap(map);
     }
     
     private record TextTagKey(int start, int end, @Nullable String tooltip, TextTag tag) {}
