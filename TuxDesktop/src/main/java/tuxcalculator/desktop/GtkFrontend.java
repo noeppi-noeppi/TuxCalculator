@@ -79,17 +79,11 @@ public class GtkFrontend extends GraphicalFrontend {
             TextTagTable outTable = new TextTagTable();
             this.out.setBuffer(new TextBuffer(outTable));
 
-            this.outTag = new TextTag(outTable);
-            this.outTag.setJustify(Justification.RIGHT);
-            this.outTag.setWeight(Weight.BOLD);
-
             boolean dark = isDarkTheme();
-            
-            this.outTagError = new TextTag(outTable);
+            this.outTag = this.createTextTag(outTable, dark ? DesktopColors.DARK_RESULT : DesktopColors.LIGHT_RESULT, TuxCalculator.HighlightType.PLAIN).orElse(new TextTag());
+            this.outTag.setJustify(Justification.RIGHT);
+            this.outTagError = this.createTextTag(outTable, dark ? DesktopColors.DARK_RESULT : DesktopColors.LIGHT_RESULT, TuxCalculator.HighlightType.ERROR).orElse(new TextTag());
             this.outTagError.setJustify(Justification.RIGHT);
-            this.outTagError.setWeight(Weight.BOLD);
-            this.outTagError.setForeground(dark ? "#ef2929" : "#cc0000");
-
             this.inputHighlightTags = this.createHighlightTags(inTable, dark);
             this.outputHighlightTags = this.createHighlightTags(outTable, dark);
 
@@ -276,38 +270,44 @@ public class GtkFrontend extends GraphicalFrontend {
     }
     
     private Map<TuxCalculator.HighlightType, TextTag> createHighlightTags(TextTagTable table, boolean dark) {
-        DesktopColors.ColorScheme scheme = dark ? DesktopColors.DARK : DesktopColors.LIGHT;
+        DesktopColors.ColorScheme scheme = dark ? DesktopColors.DARK_TERM : DesktopColors.LIGHT_TERM;
 
         Map<TuxCalculator.HighlightType, TextTag> map = new HashMap<>();
         for (TuxCalculator.HighlightType type : TuxCalculator.HighlightType.values()) {
-            Optional<DesktopColors.Style> style = scheme.get(type);
-            if (style.isPresent()) {
-                TextTag tag = new TextTag(table);
-                if (style.get().color().isPresent()) {
-                    tag.setForeground(String.format("#%06x", 0xFFFFFF & style.get().color().get().getRGB()));
-                }
-                if ((style.get().flags() & DesktopColors.Style.FLAG_BOLD) != 0) {
-                    tag.setWeight(Weight.BOLD);
-                } else if ((style.get().flags() & DesktopColors.Style.FLAG_SEMIBOLD) != 0) {
-                    tag.setWeight(Weight.SEMIBOLD);
-                }
-                if ((style.get().flags() & DesktopColors.Style.FLAG_OBLIQUE) != 0) {
-                    tag.setStyle(Style.OBLIQUE);
-                }
-                if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
-                    tag.setUnderline(Underline.SINGLE);
-                }
-                if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
-                    tag.setUnderline(Underline.SINGLE);
-                }
-                if ((style.get().flags() & DesktopColors.Style.FLAG_STRIKETHROUGH) != 0) {
-                    tag.setStrikethrough(true);
-                }
-                map.put(type, tag);
-            }
+            createTextTag(table, scheme, type).ifPresent(textTag -> map.put(type, textTag));
         }
         
         return Collections.unmodifiableMap(map);
+    }
+
+    private Optional<TextTag> createTextTag(TextTagTable table, DesktopColors.ColorScheme scheme, TuxCalculator.HighlightType type) {
+        Optional<DesktopColors.Style> style = scheme.get(type);
+        if (style.isPresent()) {
+            TextTag tag = new TextTag(table);
+            if (style.get().color().isPresent()) {
+                tag.setForeground(String.format("#%06x", 0xFFFFFF & style.get().color().get().getRGB()));
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_BOLD) != 0) {
+                tag.setWeight(Weight.BOLD);
+            } else if ((style.get().flags() & DesktopColors.Style.FLAG_SEMIBOLD) != 0) {
+                tag.setWeight(Weight.SEMIBOLD);
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_OBLIQUE) != 0) {
+                tag.setStyle(Style.OBLIQUE);
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
+                tag.setUnderline(Underline.SINGLE);
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
+                tag.setUnderline(Underline.SINGLE);
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_STRIKETHROUGH) != 0) {
+                tag.setStrikethrough(true);
+            }
+            return Optional.of(tag);
+        } else {
+            return Optional.empty();
+        }
     }
     
     private record TextTagKey(int start, int end, @Nullable String tooltip, TextTag tag) {}

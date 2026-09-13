@@ -7,13 +7,17 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
+import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import tuxcalculator.api.TuxCalculator;
@@ -21,6 +25,7 @@ import tuxcalculator.api.TuxCalculator;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
@@ -129,7 +134,8 @@ public class JavaFxFrontend extends GraphicalFrontend {
                 this.perform(Action.SUBMIT);
                 event.consume();
             });
-            
+
+            this.in.textProperty().addListener((observable, oldValue, newValue) -> this.perform(Action.HIGHLIGHT_INPUT));
             this.out.heightProperty().addListener((obs, ov, nv) -> this.scrollPane.setVvalue(this.scrollPane.getVmax()));
             this.out.widthProperty().addListener((obs, ov, nv) -> this.scrollPane.setVvalue(this.scrollPane.getVmax()));
             
@@ -152,7 +158,7 @@ public class JavaFxFrontend extends GraphicalFrontend {
 
     @Override
     protected boolean supportsHighlighting() {
-        return false;
+        return true;
     }
 
     @Override
@@ -192,33 +198,55 @@ public class JavaFxFrontend extends GraphicalFrontend {
 
     @Override
     protected void appendLine(String term, List<TuxCalculator.HighlightPart> highlightedTerm, TuxCalculator.Result result) {
-        Label input = new Label(term);
-        input.setAlignment(Pos.BASELINE_LEFT);
+        TextFlow input = new TextFlow(highlightedTerm.stream().map(part -> this.highlightPart(DesktopColors.LIGHT_TERM, part)).toArray(Node[]::new));
         input.setTextAlignment(TextAlignment.LEFT);
-        input.setWrapText(true);
-        
-        Label output = new Label(result.toString());
-        output.setAlignment(Pos.BASELINE_RIGHT);
+
+        TuxCalculator.HighlightType resultType = result instanceof TuxCalculator.Error ? TuxCalculator.HighlightType.ERROR : TuxCalculator.HighlightType.PLAIN;
+        Text outputText = this.highlightPart(DesktopColors.LIGHT_RESULT, new TuxCalculator.HighlightPart(resultType, result.toString()));
+        if (result instanceof TuxCalculator.Error err) {
+            if (!err.trace().isEmpty()) {
+                Tooltip.install(outputText, new Tooltip(String.join("\n", err.trace())));
+            }
+        }
+
+        TextFlow output = new TextFlow(outputText);
         output.setTextAlignment(TextAlignment.RIGHT);
-        output.setWrapText(true);
         Insets padding = output.getPadding();
         output.setPadding(new Insets(padding.getTop(), padding.getRight(), padding.getBottom() + 2, padding.getLeft()));
 
-        if (result instanceof TuxCalculator.Error err) {
-            output.setStyle("-fx-font-weight:bold;-fx-text-fill:#DD0000;");
-            if (!err.trace().isEmpty()) {
-                output.setTooltip(new Tooltip(String.join("\n", err.trace())));
-            }
-        } else {
-            output.setStyle("-fx-font-weight:bold;");
-        }
-        
         this.out.getChildren().addAll(this.wrapLine(input, false), this.wrapLine(output, true));
-        
         this.scrollPane.setVvalue(this.scrollPane.getVmax());
     }
+
+    private Text highlightPart(DesktopColors.ColorScheme scheme, TuxCalculator.HighlightPart part) {
+        Text text = new Text(part.content());
+        Optional<DesktopColors.Style> style = scheme.get(part.type());
+        StringBuilder css = new StringBuilder();
+        if (style.isPresent()) {
+            if (style.get().color().isPresent()) {
+                java.awt.Color color = style.get().color().get();
+                text.fillProperty().setValue(Color.rgb(color.getRed(), color.getGreen(), color.getBlue()));
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_BOLD) != 0) {
+                css.append("-fx-font-weight:bold;");
+            } else if ((style.get().flags() & DesktopColors.Style.FLAG_SEMIBOLD) != 0) {
+                css.append("-fx-font-weight:500;");
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_OBLIQUE) != 0) {
+                css.append("-fx-font-style:oblique;");
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_UNDERLINE) != 0) {
+                css.append("-fx-underline:true;");
+            }
+            if ((style.get().flags() & DesktopColors.Style.FLAG_STRIKETHROUGH) != 0) {
+                css.append("-fx-strikethrough:true;");
+            }
+        }
+        text.setStyle(css.toString());
+        return text;
+    }
     
-    private HBox wrapLine(Label line, boolean right) {
+    private HBox wrapLine(TextFlow line, boolean right) {
         line.setFocusTraversable(false);
         HBox box = new HBox();
         box.setFillHeight(false);

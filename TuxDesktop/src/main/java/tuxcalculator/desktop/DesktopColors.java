@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public class DesktopColors {
 
-    public static ColorScheme LIGHT = new ColorScheme(Map.of(
+    public static ColorScheme LIGHT_TERM = new ColorScheme(Map.of(
             TuxCalculator.HighlightType.NUMBER,    new Style(Style.FLAG_NONE, Optional.of(new Color(0x0000FF))),
             TuxCalculator.HighlightType.GLOBAL,    new Style(Style.FLAG_OBLIQUE),
             TuxCalculator.HighlightType.OPERATOR,  new Style(Style.FLAG_BOLD, Optional.of(new Color(0x008000))),
@@ -20,7 +20,12 @@ public class DesktopColors {
             TuxCalculator.HighlightType.COMMENT,   new Style(Style.FLAG_NONE, Optional.of(new Color(0x808080)))
     ));
 
-    public static ColorScheme DARK = new ColorScheme(Map.of(
+    public static ColorScheme LIGHT_RESULT = new ColorScheme(Map.of(
+            TuxCalculator.HighlightType.PLAIN,     new Style(Style.FLAG_BOLD),
+            TuxCalculator.HighlightType.ERROR,     new Style(Style.FLAG_BOLD, Optional.of(new Color(0xCC0000)))
+    ));
+
+    public static ColorScheme DARK_TERM = new ColorScheme(Map.of(
             TuxCalculator.HighlightType.NUMBER,    new Style(Style.FLAG_NONE, Optional.of(new Color(0xAFFFFF))),
             TuxCalculator.HighlightType.GLOBAL,    new Style(Style.FLAG_OBLIQUE),
             TuxCalculator.HighlightType.OPERATOR,  new Style(Style.FLAG_NONE, Optional.of(new Color(0x00FF00))),
@@ -30,6 +35,11 @@ public class DesktopColors {
             TuxCalculator.HighlightType.COMMAND,   new Style(Style.FLAG_NONE, Optional.of(new Color(0xFFAF00))),
             TuxCalculator.HighlightType.CONSTRUCT, new Style(Style.FLAG_NONE, Optional.of(new Color(0xFAAFFF))),
             TuxCalculator.HighlightType.COMMENT,   new Style(Style.FLAG_NONE, Optional.of(new Color(0x949494)))
+    ));
+
+    public static ColorScheme DARK_RESULT = new ColorScheme(Map.of(
+            TuxCalculator.HighlightType.PLAIN,     new Style(Style.FLAG_BOLD),
+            TuxCalculator.HighlightType.ERROR,     new Style(Style.FLAG_BOLD, Optional.of(new Color(0xEF2929)))
     ));
 
     public record Style(byte flags, Optional<Color> color) {
