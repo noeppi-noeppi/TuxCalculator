@@ -282,7 +282,7 @@ def med(l...) = temp(#sort(l,@<))
 
 let temp = \[(x,l,u):l>x->l;(x,l,u):u<x->u;(x,l,u)->x]
 def clamp(x,l,u) = temp(x,l,u)
-def lerp(p,a,b) = a+(p*(b-a))
+def lerp(p,a,b) = ((1-p)*a)+(p*b)
 
 def len(l) = #len(l)
 def take(l,n) = #filter(l,\elem,idx->idx<n)
