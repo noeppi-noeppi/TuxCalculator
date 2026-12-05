@@ -11,37 +11,38 @@ object ExponentialIntegral {
   
   def exponentialIntegral(x: BigComplex, mc: MathContext): BigComplex = {
     val theMc = new MathContext(mc.getPrecision << 2, RoundingMode.HALF_EVEN)
+    val checkMc = new MathContext(mc.getPrecision << 1, RoundingMode.HALF_UP)
     if (x.im.compareTo(LITTLE_MORE_THAN_NEG_PI) > 0 && x.im.compareTo(LITTLE_LESS_THAN_PI) < 1) {
       // The series for li(x) is a lot better and for -pi < Im(x) < pi, Ei(x) = li(e^x) holds.
       return logarithmicIntegral(BigComplexMath.exp(x, theMc), mc)
     }
-    val exp = BigComplexMath.exp(x, theMc)
-    val log: BigComplex = if (BigDec.ZERO.compareTo(x.im) == 0 && BigDec.ZERO.compareTo(x.re) <= 0) {
-      BigComplexMath.log(x.re(), theMc).re()
-    } else {
-      BigComplexMath.log(x, theMc).re()
+    val log: BigComplex = BigComplexMath.log(x, theMc)
+    var current: BigComplex = BigComplex.ZERO
+    var last: BigComplex = null
+    var k: Int = 0
+    var numer: BigComplex = BigComplex.ONE
+    var factorial: BigDec = BigDec.ONE
+    while (current.round(checkMc) != last) {
+      last = current.round(checkMc)
+      k += 1
+      numer = numer.multiply(x, theMc)
+      factorial = factorial.multiply(BigDec.valueOf(k), theMc)
+      current = current.add(numer.divide(factorial.multiply(BigDec.valueOf(k), theMc), theMc))
     }
-    genericExponentialIntegral(x, exp, log, mc)
+    log.add(gamma, theMc).add(current, theMc).round(mc)
   }
 
   def logarithmicIntegral(x: BigComplex, mc: MathContext): BigComplex = {
     if (BigComplex.ZERO.equals(x)) return BigComplex.ZERO
     val theMc = new MathContext(mc.getPrecision << 2, RoundingMode.HALF_EVEN)
+    val checkMc = new MathContext(mc.getPrecision << 1, RoundingMode.HALF_UP)
     val log: BigComplex = BigComplexMath.log(x, theMc)
     val llog: BigComplex = if (BigDec.ZERO.compareTo(x.im) == 0 && BigDec.ZERO.compareTo(x.re) <= 0 && BigDec.ONE.compareTo(x.re) >= 0) {
       BigComplexMath.log(log.re(), theMc).re() // li(x) has no imaginary value for real numbers in range 0 < x <= 1
     } else {
       BigComplexMath.log(log, theMc)
     }
-    genericExponentialIntegral(log, x, llog, mc)
-  }
-
-  private def genericExponentialIntegral(x: BigComplex, exp: BigComplex, log: BigComplex, mc: MathContext): BigComplex = {
-    val theMc = new MathContext(mc.getPrecision << 2, RoundingMode.HALF_EVEN)
-    val checkMc = new MathContext(mc.getPrecision << 1, RoundingMode.HALF_UP)
-
-    val expRoot: BigComplex = MathHelper.complexSqrt(exp, theMc)
-
+    val sqrt: BigComplex = MathHelper.complexSqrt(x, theMc)
     var sum: BigComplex = BigComplex.ZERO
     var current: BigComplex = BigComplex.ZERO
     var numer: BigComplex = BigComplex.ONE.negate()
@@ -60,13 +61,13 @@ object ExponentialIntegral {
         subSum = subSum.add(BigComplexMath.reciprocal(BigComplex.valueOf((2 * k) + 1), theMc), theMc)
       }
 
-      numer = numer.multiply(x).negate()
+      numer = numer.multiply(log, theMc).negate()
       val denom = factorial.multiply(powerTwoNegOne, theMc)
 
       sum = sum.add(numer.divide(denom, theMc).multiply(subSum, theMc), theMc)
-      current = expRoot.multiply(sum, theMc)
+      current = sqrt.multiply(sum, theMc)
     }
-    log.add(gamma, theMc).add(current, theMc).round(mc)
+    llog.add(gamma, theMc).add(current, theMc).round(mc)
   }
 
   // We have no really fast converging sequence for the euler-mascheroni constant, so we hardcode a lot of digits
