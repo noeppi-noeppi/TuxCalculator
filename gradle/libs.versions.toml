@@ -1,19 +1,19 @@
 [versions]
-agp = '8.13.2'
-android-appcompat = '1.7.1'
-android-constraintlayout = '2.2.1'
+agp = '9.1.1'
+android-appcompat = '1.8.0'
+android-constraintlayout = '2.2.2'
 android-material = '1.14.0'
 annotations = '26.1.0'
 bigmath = '2.3.2'
-commons-lang = '3.20.0'
+commons-lang = '3.22.0'
 commons-text = '1.15.0'
 gnome = '4.1.3'
 javafxplugin = '0.1.0'
-jline = '3.30.16'
+jline = '3.30.17'
 joptsimple = '5.0.4'
 scala = '2.13.18'
-scala-parser-combinators = '2.4.0'
-shadow = '9.3.2'
+scala-parser-combinators = '2.5.0'
+shadow = '9.6.1'
 
 [plugins]
 agp = { id = 'com.android.application', version.ref = 'agp' }

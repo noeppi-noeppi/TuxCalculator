@@ -35,8 +35,8 @@ android {
 }
 
 dependencies {
-    implementation project(':core')
-    implementation libs.android.appcompat
-    implementation libs.android.constraintlayout
-    implementation libs.android.material
+    implementation(project(':core'))
+    implementation(libs.android.appcompat)
+    implementation(libs.android.constraintlayout)
+    implementation(libs.android.material)
 }

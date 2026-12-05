@@ -9,9 +9,10 @@ public class LicensePrinter {
     public static void printLicenses() {
         printLicense("scala", "NOTICE-scala", "LICENSE-scala");
         printLicense("scala-parser-combinators", "NOTICE-scala-parser-combinators", "LICENSE-scala-parser-combinators");
+        printLicense("jetbrains-annotations", "LICENSE-annotations");
+        printLicense("joptsimple", "LICENSE-joptsimple");
         printLicense("commons-lang", "NOTICE-commons-lang", "LICENSE-commons-lang");
         printLicense("commons-text", "NOTICE-commons-text", "LICENSE-commons-text");
-        printLicense("jsr305", "LICENSE-jsr305");
         printLicense("big-math", "LICENSE-big-math");
         printLicense("jline3", "LICENSE-jline3");
     }

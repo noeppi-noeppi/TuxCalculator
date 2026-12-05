@@ -17,14 +17,14 @@ sourceSets {
 }
 
 dependencies {
-    devOnly sourceSets.main.output
-    devOnlyRuntime sourceSets.dev.output
+    devOnly(sourceSets.main.output)
+    devOnlyRuntime(sourceSets.dev.output)
     
-    api libs.scala
-    api libs.scala.modules.parsercombinators
-    api libs.bigmath
-    api libs.commons.lang
-    api libs.commons.text
+    api(libs.scala) { version { strictly '[2.13,2.14)' } }
+    api(libs.scala.modules.parsercombinators)
+    api(libs.bigmath)
+    api(libs.commons.lang)
+    api(libs.commons.text)
 }
 
 tasks.register('buildDevResources', JavaExec) {

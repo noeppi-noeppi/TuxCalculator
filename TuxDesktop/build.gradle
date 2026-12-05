@@ -12,14 +12,14 @@ configurations {
 }
 
 dependencies {
-    api project(':core')
-    api libs.annotations
-    api libs.joptsimple
-    api libs.jline.terminal
-    api libs.jline.terminal.jni
-    api libs.jline.reader
-    api libs.jline.console
-    compileOnly libs.gnome
+    api(project(':core'))
+    api(libs.annotations)
+    api(libs.joptsimple)
+    api(libs.jline.terminal)
+    api(libs.jline.terminal.jni)
+    api(libs.jline.reader)
+    api(libs.jline.console)
+    compileOnly(libs.gnome)
 }
 
 javafx {

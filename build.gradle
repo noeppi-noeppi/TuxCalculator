@@ -28,23 +28,22 @@ tasks.register('buildManual', Exec) {
     commandLine 'arara', 'tuxcalculator.tex'
 }
 
-tasks.register('release', Zip) {
-    dependsOn tasks.named('buildManual')
-    subprojects { dependsOn tasks.named('build') }
+tasks.register('release', Zip) { task ->
+    task.dependsOn tasks.named('buildManual')
+    subprojects { task.dependsOn tasks.named('build') }
     
-    destinationDirectory = rootProject.file('build/releases')
-    archiveBaseName = rootProject.name
-    archiveVersion = rootProject.version.toString()
-    duplicatesStrategy = DuplicatesStrategy.FAIL
+    task.destinationDirectory = rootProject.file('build/releases')
+    task.archiveBaseName = rootProject.name
+    task.archiveVersion = rootProject.version.toString()
+    task.duplicatesStrategy = DuplicatesStrategy.FAIL
     
-    from(rootProject.file('tex/tuxcalculator.pdf'))
-    from(project(':core').tasks.named('jar', Jar).get().archiveFile)
-    from(project(':desktop').tasks.named('jar', Jar).get().archiveFile)
-    from(project(':desktop').tasks.named('shadowJar', Jar).get().archiveFile)
-    from(project(':desktop').tasks.named('sourcesJar', Jar).get().archiveFile)
-    project(':android').android.applicationVariants.all { variant -> if (variant.name == 'release') {
-        variant.outputs.each { output ->
-            from(output.outputFile, { rename { "TuxCalculator-${rootProject.version}.apk" } })
-        }
-    }}
+    task.from(rootProject.file('tex/tuxcalculator.pdf'))
+    task.from(project(':core').tasks.named('jar', Jar).get().archiveFile)
+    task.from(project(':desktop').tasks.named('jar', Jar).get().archiveFile)
+    task.from(project(':desktop').tasks.named('shadowJar', Jar).get().archiveFile)
+    task.from(project(':desktop').tasks.named('sourcesJar', Jar).get().archiveFile)
+    task.from(project(':android').layout.buildDirectory.dir('outputs/apk/release')) {
+        include('*.apk')
+        rename { "TuxCalculator-${rootProject.version}.apk" }
+    }
 }
