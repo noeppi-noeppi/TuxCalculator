@@ -1,7 +1,8 @@
 package tuxcalculator.desktop;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -15,7 +16,7 @@ import java.util.stream.Stream;
 
 public class CalculatorHistory {
     
-    @Nullable private final Path path;
+    private final @Nullable Path path;
     private final int persistentSize;
     private final List<String> oldLines;
     private final ArrayList<String> newLines;
@@ -27,7 +28,7 @@ public class CalculatorHistory {
         this.newLines = new ArrayList<>();
     }
     
-    public CalculatorHistory(@Nonnull Path path, int persistentSize) {
+    public CalculatorHistory(@NotNull Path path, int persistentSize) {
         List<String> oldLines = new ArrayList<>();
         try {
             if (Files.isRegularFile(path)) {

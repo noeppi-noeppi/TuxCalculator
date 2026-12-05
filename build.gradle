@@ -18,21 +18,19 @@ allprojects {
 
 evaluationDependsOnChildren()
 
-task clean(type: Delete) {
+tasks.register('clean', Delete) {
     delete rootProject.file('build')
 }
 
-task buildManual(type: Exec) {
-    doFirst {
-        rootProject.file('tex/version.txt').write(rootProject.version)
-    }
+tasks.register('buildManual', Exec) {
+    doFirst { rootProject.file('tex/version.txt').write(rootProject.version.toString()) }
     workingDir rootProject.file('tex')
     commandLine 'arara', 'tuxcalculator.tex'
 }
 
-task release(type: Zip) {
-    dependsOn buildManual
-    subprojects { dependsOn build }
+tasks.register('release', Zip) {
+    dependsOn tasks.named('buildManual')
+    subprojects { dependsOn tasks.named('build') }
     
     destinationDirectory = rootProject.file('build/releases')
     archiveBaseName = rootProject.name
@@ -40,10 +38,10 @@ task release(type: Zip) {
     duplicatesStrategy = DuplicatesStrategy.FAIL
     
     from(rootProject.file('tex/tuxcalculator.pdf'))
-    from(project(':core').jar.archiveFile)
-    from(project(':desktop').jar.archiveFile)
-    from(project(':desktop').fatjar.archiveFile)
-    from(project(':desktop').sourcesJar.archiveFile)
+    from(project(':core').tasks.named('jar', Jar).get().archiveFile)
+    from(project(':desktop').tasks.named('jar', Jar).get().archiveFile)
+    from(project(':desktop').tasks.named('shadowJar', Jar).get().archiveFile)
+    from(project(':desktop').tasks.named('sourcesJar', Jar).get().archiveFile)
     project(':android').android.applicationVariants.all { variant -> if (variant.name == 'release') {
         variant.outputs.each { output ->
             from(output.outputFile, { rename { "TuxCalculator-${rootProject.version}.apk" } })

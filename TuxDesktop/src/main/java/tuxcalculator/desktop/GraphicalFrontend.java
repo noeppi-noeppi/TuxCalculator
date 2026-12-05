@@ -1,9 +1,9 @@
 package tuxcalculator.desktop;
 
+import org.jetbrains.annotations.MustBeInvokedByOverriders;
+import org.jetbrains.annotations.Nullable;
 import tuxcalculator.api.TuxCalculator;
 
-import javax.annotation.Nullable;
-import javax.annotation.OverridingMethodsMustInvokeSuper;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -12,16 +12,15 @@ import java.util.stream.Stream;
 
 public abstract class GraphicalFrontend extends DesktopFrontend {
 
-    @Nullable private Consumer<Callable<Void>> executor;
-    @Nullable private TuxCalculator calc;
-    @Nullable private CalculatorHistory history;
+    private @Nullable Consumer<Callable<Void>> executor;
+    private @Nullable TuxCalculator calc;
+    private @Nullable CalculatorHistory history;
     
     private String lastInput = "";
     private int arrowIdx = -1;
     private String current = "";
     
-    @Nullable
-    private List<String> tabList = null;
+    private @Nullable List<String> tabList = null;
     private int tabIdx = -1;
     private int lastTabCurserPos = -1;
 
@@ -44,7 +43,7 @@ public abstract class GraphicalFrontend extends DesktopFrontend {
     protected abstract void appendLine(String term, List<TuxCalculator.HighlightPart> highlightTerm, TuxCalculator.Result result);
     
     @Override
-    @OverridingMethodsMustInvokeSuper
+    @MustBeInvokedByOverriders
     public void run(TuxCalculator calc, CalculatorHistory history, Consumer<Callable<Void>> executor) throws IOException {
         this.calc = calc;
         this.history = history;

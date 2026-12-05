@@ -1,7 +1,8 @@
 plugins {
     id 'java-library'
     id 'application'
-    id 'org.openjfx.javafxplugin' version '0.1.0'
+    alias(libs.plugins.javafx)
+    alias(libs.plugins.shadow)
 }
 
 configurations {
@@ -12,13 +13,13 @@ configurations {
 
 dependencies {
     api project(':core')
-    api 'com.google.code.findbugs:jsr305:3.0.2'
-    api 'net.sf.jopt-simple:jopt-simple:5.0.4'
-    api 'org.jline:jline-terminal:3.30.16'
-    api 'org.jline:jline-terminal-jni:3.30.16'
-    api 'org.jline:jline-reader:3.30.16'
-    api 'org.jline:jline-console:3.30.16'
-    compileOnly 'net.sourceforge.java-gnome:java-gnome:4.1.3'
+    api libs.annotations
+    api libs.joptsimple
+    api libs.jline.terminal
+    api libs.jline.terminal.jni
+    api libs.jline.reader
+    api libs.jline.console
+    compileOnly libs.gnome
 }
 
 javafx {
@@ -32,8 +33,8 @@ processResources {
     from rootProject.file('LICENSE')
 }
 
-jar {
-    dependsOn project(':core').jar
+tasks.named('jar', Jar).configure {
+    dependsOn project(':core').tasks.named('jar')
     archiveBaseName = rootProject.name
     archiveClassifier = 'desktop'
     manifest.attributes([
@@ -47,35 +48,27 @@ jar {
     })
 }
 
-task fatjar(type: Jar) {
-    dependsOn jar
-    archiveBaseName = rootProject.name
-    archiveClassifier = 'fatjar'
-    manifest = jar.manifest
-    with jar
+tasks.named('shadowJar', com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar).configure { task ->
+    task.archiveBaseName = rootProject.name
+    task.archiveClassifier = 'fatjar'
+    task.duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    task.configurations = project.configurations.named('shadeClasspath').map { [it] }
+    task.mergeServiceFiles()
+    task.filesMatching("META-INF/services/**") { duplicatesStrategy = DuplicatesStrategy.INCLUDE }
+    task.filesMatching("javafx/**") { throw new IllegalStateException("JavaFX should not appear in fatjar.") }
 }
-build.dependsOn fatjar
 
-task configureFatJar {
-    doLast {
-        configurations.shadeClasspath.each { dep -> fatjar.from(project.zipTree(dep)) {
-            exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class', 'LICENSE*', 'NOTICE*', 'META-INF/LICENSE*', 'META-INF/NOTICE*'
-            filesMatching('javafx/**') {
-                throw new IllegalStateException("JavaFX should not appear in fatjar.")
-            }
-            duplicatesStrategy DuplicatesStrategy.INCLUDE
-        }}
-    }
-    outputs.upToDateWhen { false }
-}
-fatjar.dependsOn configureFatJar
-
-task sourcesJar(type: Jar) {
+tasks.register('sourcesJar', Jar) { task ->
     archiveBaseName = rootProject.name
     archiveClassifier = 'sources'
     manifest = jar.manifest
+    from rootProject.file('LICENSE')
     from sourceSets.main.allSource
     from project(':core').sourceSets.main.allSource
     from project(':core').sourceSets.dev.resources
 }
-build.dependsOn sourcesJar
+
+tasks.named('build').configure {
+    dependsOn tasks.named('shadowJar')
+    dependsOn tasks.named('sourcesJar')
+}

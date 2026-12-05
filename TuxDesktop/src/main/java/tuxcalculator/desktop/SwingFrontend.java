@@ -1,9 +1,9 @@
 package tuxcalculator.desktop;
 
 import org.apache.commons.text.StringEscapeUtils;
+import org.jetbrains.annotations.Nullable;
 import tuxcalculator.api.TuxCalculator;
 
-import javax.annotation.Nullable;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.InputEvent;
@@ -206,16 +206,14 @@ public class SwingFrontend extends GraphicalFrontend {
         }
     }
 
-    @Nullable
-    private static Font selectFont() {
+    private static @Nullable Font selectFont() {
         Font family = selectFontFamily();
         if (family == null) return null;
         Font defaultFont = new JLabel().getFont();
         return family.deriveFont(defaultFont.getSize2D() + 1.4f);
     }
 
-    @Nullable
-    private static Font selectFontFamily() {
+    private static @Nullable Font selectFontFamily() {
         Font notoSans = null;
         Font openSans = null;
         Font roboto = null;

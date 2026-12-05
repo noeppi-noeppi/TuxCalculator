@@ -7,9 +7,9 @@ import org.gnome.gtk.*;
 import org.gnome.pango.Style;
 import org.gnome.pango.Underline;
 import org.gnome.pango.Weight;
+import org.jetbrains.annotations.Nullable;
 import tuxcalculator.api.TuxCalculator;
 
-import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
