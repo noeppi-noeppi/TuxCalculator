@@ -59,16 +59,18 @@ tasks.named('shadowJar', com.github.jengelman.gradle.plugins.shadow.tasks.Shadow
 }
 
 tasks.register('sourcesJar', Jar) { task ->
-    archiveBaseName = rootProject.name
-    archiveClassifier = 'sources'
-    manifest = jar.manifest
-    from rootProject.file('LICENSE')
-    from sourceSets.main.allSource
-    from project(':core').sourceSets.main.allSource
-    from project(':core').sourceSets.dev.resources
+    task.dependsOn rootProject.tasks.named('processManual')
+    task.archiveBaseName = rootProject.name
+    task.archiveClassifier = 'sources'
+    task.manifest = jar.manifest
+    task.from(rootProject.file('LICENSE'))
+    task.from(sourceSets.main.allSource)
+    task.from(project(':core').sourceSets.main.allSource)
+    task.from(project(':core').sourceSets.dev.resources)
+    task.from(rootProject.file('build/tex/tuxcalculator.tex')) { into 'tuxcalculator/' }
 }
 
-tasks.named('build').configure {
-    dependsOn tasks.named('shadowJar')
-    dependsOn tasks.named('sourcesJar')
+tasks.named('build').configure { task ->
+    task.dependsOn tasks.named('shadowJar')
+    task.dependsOn tasks.named('sourcesJar')
 }

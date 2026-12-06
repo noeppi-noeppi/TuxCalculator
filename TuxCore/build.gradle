@@ -40,18 +40,19 @@ tasks.register('buildDevResources', JavaExec) {
     sourceSets.dev.resources.srcDirs.each { if (it.exists()) inputs.dir(it) }
 }
 
-tasks.named('processResources', ProcessResources).configure {
-    from rootProject.file('LICENSE')
-    from rootProject.file('tex/tuxcalculator.tex')
+tasks.named('processResources', ProcessResources).configure { task ->
+    task.from(rootProject.file('LICENSE'))
 }
 
-tasks.named('jar', Jar) {
-    dependsOn tasks.named('buildDevResources')
-    archiveBaseName = rootProject.name
-    archiveClassifier = 'core'
-    manifest.attributes([
+tasks.named('jar', Jar) { task ->
+    task.dependsOn tasks.named('buildDevResources')
+    task.dependsOn rootProject.tasks.named('buildManual')
+    task.archiveBaseName = rootProject.name
+    task.archiveClassifier = 'core'
+    task.manifest.attributes([
             'Automatic-Module-Name': 'tuxcalculator.core',
             'Implementation-Version': project.version
     ])
-    from fileTree(project.file('build/buildDevResources'))
+    task.from(fileTree(project.file('build/buildDevResources')))
+    task.from(rootProject.file('build/tex/tuxcalculator.pdf')) { into 'tuxcalculator/' }
 }

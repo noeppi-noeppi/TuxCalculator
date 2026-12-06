@@ -18,14 +18,24 @@ allprojects {
 
 evaluationDependsOnChildren()
 
-tasks.register('clean', Delete) {
-    delete rootProject.file('build')
+tasks.register('clean', Delete) { task ->
+    task.delete rootProject.file('build')
 }
 
-tasks.register('buildManual', Exec) {
-    doFirst { rootProject.file('tex/version.txt').write(rootProject.version.toString()) }
-    workingDir rootProject.file('tex')
-    commandLine 'arara', 'tuxcalculator.tex'
+tasks.register('processManual', Copy) { task ->
+    task.destinationDirectory = rootProject.file('build/tex')
+    task.inputs.property('version', rootProject.version)
+    task.from(rootProject.file('tex/tuxcalculator.tex')) {
+        filter { String line -> line.startsWith('\\newcommand\\tuxcversion') ? "\\newcommand\\tuxcversion{${rootProject.version}}" : line }
+    }
+}
+
+tasks.register('buildManual', Exec) { task ->
+    task.dependsOn tasks.named('processManual')
+    task.inputs.file rootProject.file('build/tex/tuxcalculator.tex')
+    task.outputs.file rootProject.file('build/tex/tuxcalculator.pdf')
+    task.workingDir = rootProject.file('build/tex')
+    task.commandLine = [ 'arara', 'tuxcalculator.tex' ]
 }
 
 tasks.register('release', Zip) { task ->
@@ -36,8 +46,8 @@ tasks.register('release', Zip) { task ->
     task.archiveBaseName = rootProject.name
     task.archiveVersion = rootProject.version.toString()
     task.duplicatesStrategy = DuplicatesStrategy.FAIL
-    
-    task.from(rootProject.file('tex/tuxcalculator.pdf'))
+
+    task.from(rootProject.file('build/tex/tuxcalculator.pdf'))
     task.from(project(':core').tasks.named('jar', Jar).get().archiveFile)
     task.from(project(':desktop').tasks.named('jar', Jar).get().archiveFile)
     task.from(project(':desktop').tasks.named('shadowJar', Jar).get().archiveFile)
