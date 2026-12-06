@@ -31,7 +31,7 @@ commons-text = { module = 'org.apache.commons:commons-text', version.ref = 'comm
 gnome = { module = 'net.sourceforge.java-gnome:java-gnome', version.ref = 'gnome' }
 jline-console = { module = 'org.jline:jline-console', version.ref = 'jline' }
 jline-reader = { module = 'org.jline:jline-reader', version.ref = 'jline' }
-jline-terminal-jni = { module = 'org.jline:jline-terminal-jni', version.ref = 'jline' }
+jline-terminal-ffm = { module = 'org.jline:jline-terminal-ffm', version.ref = 'jline' }
 jline-terminal = { module = 'org.jline:jline-terminal', version.ref = 'jline' }
 joptsimple = { module = 'net.sf.jopt-simple:jopt-simple', version.ref = 'joptsimple' }
 scala = { module = 'org.scala-lang:scala-library', version.ref = 'scala' }

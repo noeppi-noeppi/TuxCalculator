@@ -60,10 +60,11 @@ public final class TextFrontEnd extends DesktopFrontend {
         TerminalBuilder builder = TerminalBuilder.builder();
         builder.name("TuxCalculator");
         builder.system(true);
-        builder.ffm(false);
-        builder.jni(true);
+        builder.ffm(true);
+        builder.jni(false);
         builder.jna(false);
         builder.jansi(false);
+        builder.exec(false);
         try (Terminal terminal = builder.build()) {
             boolean isXTerm = terminal.getType() != null && terminal.getType().toLowerCase(Locale.ROOT).startsWith("xterm");
             terminal.echo(false);

@@ -8,12 +8,13 @@ repositories {
 
 android {
     namespace 'tuxcalculator.android'
-    compileSdk 36
+    compileSdk 37
+    enableKotlin = false
 
     defaultConfig {
         applicationId "tuxcalculator.android"
         minSdk 26
-        targetSdk 36
+        targetSdk 37
         versionCode project.version.split('\\.').inject(0) { r,s -> 1000*r+s.toInteger() }
         versionName project.version.toString()
         multiDexEnabled true
@@ -22,8 +23,8 @@ android {
     }
     
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_25
+        targetCompatibility JavaVersion.VERSION_25
     }
     
     buildTypes {
